@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>わたしの命式と運</title>
+<meta name="claude:search" content="生年月日を入れると、算命学の命式（陰占・人体図・天中殺）、体質・癖・傾向、年運と月運、そして全体・年・月それぞれの五行バランスを五角形で見られ、毎日・年・月のアドバイスも読める算出アプリ。白地に水色と金色、シャボン玉と波線のやさしいデザイン。命式計算ツール、五行バランスチェック、運気カレンダーの仲間。">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#3d4a4f;--sub:#61747b;--blue:#A2E8FF;--pale:#eefaff;--blue-d:#1f7f9e;--gold:#8f6a1c;--gold-m:#c39344;--line:#d9ecf2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+main{max-width:600px;margin:0 auto;padding:0 20px 48px}
+section{padding:36px 0 6px}
+h2{font-size:23px;line-height:1.4;margin:0 0 14px;text-align:center}
+h3{font-size:17px;margin:26px 0 6px;color:var(--blue-d)}
+p{margin:6px 0}
+.en{display:block;font:600 27px/1.1 "Dancing Script",cursive;color:var(--gold-m);text-align:center}
+.lb{display:inline-block;background:var(--blue);color:#1d5264;font-size:13px;font-weight:700;padding:3px 16px;border-radius:58% 42% 55% 45%/60% 55% 45% 40%}
+.note{font-size:13px;color:var(--sub)}
+.wave{display:block;width:100%;height:20px;margin-top:34px}
+ul{list-style:none;margin:6px 0;padding:0}
+li{position:relative;padding:3px 0 3px 24px}
+li::before{content:"";position:absolute;left:4px;top:13px;width:10px;height:10px;border-radius:50%;border:1.6px solid #5cbcd8;background:var(--pale)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue-d);outline-offset:2px}
+.el{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;font-weight:700;color:#2f3d42;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+header{text-align:center;padding-top:22px}header p,.note{text-wrap:balance}
+.logo{display:block;width:150px;height:auto;margin:0 auto}
+h1{font-size:32px;line-height:1.25;margin:10px 0 4px}
+.hero{display:block;width:100%;max-width:400px;margin:6px auto 0}
+form{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px;margin-top:4px}
+form label{font-size:13px;color:var(--sub);text-align:center}
+form .w{grid-column:1/-1}
+select,input{display:block;width:100%;min-height:48px;font-size:16px;padding:8px 10px;border:1.6px solid #a9d8e6;border-radius:20px;background:#fff;text-align:center;color:var(--ink)}
+.go{grid-column:1/-1;min-height:52px;border:0;border-radius:999px;background:var(--blue);color:#1d5264;font-weight:700}
+</style>
+<header>
+<img class="logo" src="logo.png" alt="La*Bell">
+<h1>わたしの命式と運</h1>
+<p>生まれもった五行と、年・月の五行を重ねて見てみましょう</p>
+<svg class="hero" viewBox="0 0 400 210" role="img" aria-label="木・火・土・金・水のシャボン玉">
+<defs><filter id="cr" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs>
+<g filter="url(#cr)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+<path d="M4 176q24-16 49 0t49 0 49 0 49 0 49 0 49 0 49 0 49 0" stroke="#7fd0e8"/><path d="M30 192q22-12 44 0t44 0 44 0 44 0 44 0 44 0 44 0" stroke="#d9b77c" stroke-width="1.6"/>
+<g stroke="#5fae72"><circle cx="58" cy="106" r="37" fill="#eaf8ee"/><path d="M58 128V96M58 112c-16 0-19-11-18-20 12 0 18 7 18 20ZM58 104c0-15 8-22 20-22 1 13-6 22-20 22Z" fill="#a9dcb5"/></g>
+<g stroke="#e08585"><circle cx="138" cy="60" r="34" fill="#fff0ef"/><path d="M138 82c-13 0-18-9-16-18 2-8 9-11 10-23 9 5 11 11 11 17 3-1 4-4 4-6 8 9 9 30-9 30Z" fill="#f8bcb8"/></g>
+<g stroke="#c99a3a"><circle cx="214" cy="118" r="40" fill="#fff8e6"/><path d="M186 134l19-31 11 16 8-11 18 26Z" fill="#f0d592"/></g>
+<g stroke="#8f96ad"><circle cx="287" cy="56" r="35" fill="#f4f5fa"/><path d="M273 45h28l9 11-23 24-23-24ZM264 56h46M280 56l7 24 7-24-7-11Z" fill="#d9dce8"/></g>
+<g stroke="#4aa3cc"><circle cx="346" cy="118" r="38" fill="#e8f6fd"/><path d="M346 92c11 15 17 23 17 32a17 17 0 0 1-34 0c0-9 6-17 17-32Z" fill="#a7d9f0"/></g>
+<g stroke="#9ed9ea" stroke-width="1.8"><circle cx="98" cy="24" r="8"/><circle cx="208" cy="32" r="12"/><circle cx="246" cy="20" r="5"/><circle cx="372" cy="52" r="9"/><circle cx="16" cy="52" r="7"/></g></g>
+<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M31 92q4-12 13-16M113 47q4-9 11-13M184 103q5-13 15-18M261 43q4-9 12-13M318 104q4-12 14-17"/></g>
+</svg>
+</header>
+<form id="f">
+<label class="w">お名前（なくても大丈夫です）<input id="nm" maxlength="16" autocomplete="off"></label>
+<label>年<select id="yy"></select></label><label>月<select id="mm"></select></label><label>日<select id="dd"></select></label>
+<button class="go">命式と運を見る</button>
+</form>
+<p class="note" id="smp" style="text-align:center">いまは例（1990年6月10日生まれ）を表示しています。入力した内容はどこにも送信・保存されません。</p>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#fff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 0;margin-top:14px}
+nav button{min-height:44px;border:1.6px solid #a9d8e6;border-radius:999px;background:#fff;font-size:14px;font-weight:700;padding:0}
+nav button:hover{background:var(--pale)}
+</style>
+<nav aria-label="見たいところへ"><button data-go="s1">命式</button><button data-go="s2">体質</button><button data-go="s4">年運</button><button data-go="s5">月運</button></nav>
+
+<style>
+.ka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.ka div{border:1.6px solid var(--line);border-radius:28px;padding:10px 4px 14px}
+.ka .me{border-color:var(--gold-m)}
+.ka small,.jt small{display:block;font-size:13px;color:var(--sub);line-height:1.5}
+.ka b{display:flex;justify-content:center;align-items:center;gap:8px;font-size:29px;line-height:1.5;font-weight:500}
+.jt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.jt div{border-radius:22px;background:var(--pale);padding:10px 2px;font-weight:700}
+.jt .c{background:#fff;border:1.8px solid var(--gold-m)}
+.jt .s{background:#fff;border:1.6px dashed #a9d8e6}
+.jt div:empty{background:none}
+.pf{display:none}.tc{text-align:center;margin-top:20px}.tc b{font-size:22px;color:var(--gold);margin-left:8px}
+</style>
+<section id="s1"><span class="en">Meishiki</span><h2 id="t1">命式</h2>
+<div class="ka" id="ka"></div>
+<h3>人体図（十大主星と十二大従星）</h3><div class="jt" id="jt"></div>
+<div class="tc"><span class="lb">天中殺</span><b id="tc"></b></div><p id="tct"></p><div class="pf note"><p>五行の数は、干支の文字（年・月・日の6文字）を数えています。年運では年の2文字、月運では年と月の4文字を重ねています。</p><p>年は立春、月は節入り日で切りかわります。体質の傾向を知るためのもので、医療の代わりではありません。</p></div>
+<svg class="wave" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#a9dfef" stroke-width="2"/></svg></section>
+
+<style>
+.pg{display:block;width:100%;max-width:370px;margin:0 auto}
+.pg text{font-family:"Zen Maru Gothic",sans-serif;text-anchor:middle;fill:#2f3d42}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:14px;margin:0 0 10px}
+.key i{display:inline-block;width:22px;height:12px;border-radius:7px;margin-right:6px;background:#c8effb;border:1.6px solid #5cbcd8}
+.key .g{background:#fff;border:2px dashed var(--gold-m)}
+</style>
+<section id="s3"><span class="en">Five elements</span><h2>全体の五行バランス</h2>
+<div id="p0"></div>
+<div class="ad"><span class="lb">五角形の見方</span><dl>
+<dt>とがっているところ</dt><dd>数が多い五行。よく使う力で、持ち味でもあり、使いすぎやすいところです。</dd>
+<dt>へこんでいるところ</dt><dd>数が少ない、またはない五行。もともと手薄なので、暮らしの中で補ってみましょう。</dd>
+<dt>自分の中心</dt><dd id="ct"></dd>
+<dt>金色の点線（年運・月運）</dt><dd>年や月の五行を重ねた形。水色からふくらんだところが、その時期に強まる力です。</dd></dl>
+<p class="note">多いから良い、ないから悪い、ではありません。かたよりも、その人らしさのひとつ。これは生まれもった土台の形なので、今の体調とは分けて見てみましょう。</p></div>
+<div id="b0"></div>
+<svg class="wave" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#a9dfef" stroke-width="2"/></svg></section>
+
+<style>.catch{text-align:center;font-size:18px;font-weight:700;color:var(--gold)}</style>
+<section id="s2"><span class="en">Constitution</span><h2>体質・癖・傾向</h2><div id="tx"></div><div id="a0"></div>
+<svg class="wave" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#a9dfef" stroke-width="2"/></svg></section>
+
+<style>
+.st{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}
+.st button{width:48px;height:48px;border-radius:50%;border:1.6px solid #a9d8e6;background:#fff;font-size:22px;line-height:1}
+.st b{font-size:22px;min-width:5.6em;text-align:center}
+.now{text-align:center;margin:0 0 6px}
+.un{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center;max-width:430px;margin:8px auto 14px}
+.un .k{font-size:46px;line-height:1.15;color:var(--gold);grid-row:span 2}
+.un strong{font-size:20px}
+.ge{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.ge i{height:12px;border-radius:9px;background:#e6f4f9;overflow:hidden}.ge s{display:block;height:100%;border-radius:9px;background:#5cbcd8}
+.ad{background:var(--pale);border-radius:32px 26px 34px 24px;padding:18px 20px;margin:24px 0 8px}.ad dl{margin:8px 0 0}.ad dt{font-weight:700;color:var(--blue-d);font-size:15px;margin-top:10px}.ad dd{margin:0}
+.tk{border:1.8px dashed var(--gold-m);border-radius:26px;padding:12px 18px;margin:12px 0}
+</style>
+<section id="s4"><span class="en">Year</span><h2>年運</h2>
+<div class="st"><button id="yp" aria-label="前の年">‹</button><b id="yl"></b><button id="yn" aria-label="次の年">›</button></div>
+<p class="note now" id="yd"></p><div id="yb"></div>
+<h3>この年の五行バランス</h3><div id="p1"></div><div id="b1"></div><div id="a1"></div>
+<svg class="wave" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#a9dfef" stroke-width="2"/></svg></section>
+
+<style>
+.ms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.ms button{border:1.6px solid var(--line);border-radius:24px;background:#fff;padding:8px 4px 10px;line-height:1.45}
+.ms button[aria-pressed=true]{background:var(--pale);border:2px solid var(--blue-d)}
+.ms b{display:block;font-size:17px}.ms span{display:block;font-size:13px;color:var(--sub)}
+.ms i{display:block;height:7px;margin:6px 10px 0;border-radius:6px;background:#e6f4f9;overflow:hidden}.ms s{display:block;height:100%;background:#5cbcd8;border-radius:6px}
+.ms .t{color:var(--gold);font-weight:700}
+</style>
+<section id="s5"><span class="en">Month</span><h2 id="mh">月運</h2>
+<div class="ms" id="ms"></div><p class="note" style="text-align:center">バーは、その月のエネルギーの大きさ（十二大従星・最大12）です。</p>
+<p class="now" id="md"></p><div id="mb"></div>
+<h3>この月の五行バランス</h3><div id="p2"></div><div id="b2"></div><div id="a2"></div></section>
+
+<style>
+.ac{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:30px 0 8px}
+.ac button{min-height:48px;padding:0 26px;border-radius:999px;border:1.8px solid var(--blue-d);background:#fff;color:var(--blue-d);font-weight:700}
+footer{text-align:center;padding-top:16px}
+#out{width:100%;min-height:160px;font:14px/1.6 inherit;border:1.6px solid #a9d8e6;border-radius:18px;padding:12px}
+@media print{
+@page{size:A4 portrait;margin:12mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{width:auto;height:auto;overflow:visible!important;background:#fff}
+body{font-size:10.5pt;line-height:1.55}
+main{max-width:none;padding:0 1mm}
+nav,form,.ac,.st button,#smp,#cm,#out,.hero,.wave,header p{display:none!important}
+header{padding:0}.logo{width:32mm}h1{font-size:18pt;margin:2mm 0 0}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:7mm;align-content:start;align-items:start;padding:0;break-before:page;break-inside:avoid;page-break-before:always;page-break-inside:avoid}
+#s1{break-before:auto;page-break-before:auto;padding-top:5mm}
+section>*{grid-column:1/-1}
+.en{font-size:17pt}h2{font-size:16pt;margin:0 0 3mm}h3{font-size:12pt;margin:3mm 0 1mm}p{margin:1mm 0}
+li{padding:.5mm 0 .5mm 6mm}li::before{top:2.2mm;left:1mm;width:2.4mm;height:2.4mm}
+.note{font-size:10pt}
+#s3>#p0,#s4>#p1,#s5>#p2{grid-column:1}
+#s3>.ad,#s4>#b1,#s5>#b2{grid-column:2}
+.pg{max-width:78mm}.key{font-size:10pt;margin:0}
+#tx{columns:2;column-gap:7mm}#tx .catch,#tx .catch+p{column-span:all}#tx p,#tx li{break-inside:avoid}#tx h3{break-after:avoid}
+.ad{margin:3mm 0 0;padding:4mm 5mm;border-radius:6mm;break-inside:avoid}.ad dl{margin:1mm 0 0}.ad dt{font-size:10.5pt;margin-top:1.5mm}
+#a0 dl,#a1 dl,#a2 dl{columns:2;column-gap:7mm}#a0 dt,#a1 dt,#a2 dt{break-after:avoid}#a0 dd,#a1 dd,#a2 dd{break-inside:avoid}
+#yb,#mb{columns:2;column-gap:7mm}#yb .un,#mb .un,#yb .tk,#mb .tk{column-span:all}#yb p,#mb p{break-inside:avoid}#yb h3,#mb h3{break-after:avoid;margin-top:1mm}#s4>.pg,#s5 .pg,#s4 .pg{max-width:68mm}#s4 h2,#s5 h2{margin-bottom:1mm}#md br{display:none}#md .note{margin-left:3mm}.st{margin:0}.st b{font-size:15pt}.un{margin:1mm auto}.un .k{font-size:28pt}.tk{margin:2mm 0;padding:2mm 5mm;border-radius:5mm}
+.ms{grid-template-columns:repeat(6,minmax(0,1fr));gap:2mm;margin-bottom:1mm}.ms button{padding:1.5mm 1mm;border-radius:4mm;line-height:1.35}.ms b{font-size:11pt}.ms span{font-size:10pt}.ms i{margin:1mm 2mm 0}
+footer{display:none}.pf{display:block!important;text-align:center;margin-top:8mm}#s1,#s2,#s3{font-size:11.5pt}#s4,#s5{grid-template-columns:66mm minmax(0,1fr)}*:focus,*:focus-visible{outline:0!important}
+#s5{font-size:10pt;line-height:1.45}#s4{line-height:1.45}#s4 p{margin:.6mm 0}#s5 .en{display:none}#s5 h3{margin-top:1.5mm}#s5 .ms{gap:1.5mm}#s5 .ms button{padding:1mm;line-height:1.3}#s5 .ms b,#s5 .ms b+span{display:inline-block;margin:0 .6mm}#s5 .un{margin:0 auto}#s5 .un .k{font-size:24pt}#s5 .tk{display:flex;gap:4mm;align-items:center;padding:1.5mm 4mm;margin:1mm 0}#s5 .tk .lb{flex:none}#s5 .ad{margin-top:2mm;padding:3mm 5mm}#s5 .ad dt{font-size:10pt;margin-top:1mm}#s5 p{margin:.6mm 0}
+}
+</style>
+<div class="ac"><button id="cp">結果をコピー</button><button id="pr" hidden>PDFにして保存</button></div>
+<p class="note" id="cm" role="status" style="text-align:center"></p><textarea id="out" hidden readonly aria-label="コピー用の結果"></textarea>
+<footer class="note"><p>五行の数は、干支の文字（年・月・日の6文字）を数えています。年運では年の2文字、月運では年と月の4文字を重ねています。</p><p>年は立春、月は節入り日で切りかわります。体質の傾向を知るためのもので、医療の代わりではありません。</p></footer>
+</main>
+<script>
+{
+// ===== エレメントバランスケアのアプリと同じ計算・テキスト =====
+const STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const STEM_EL = [0,0,1,1,2,2,3,3,4,4]; // 木火土金水
+const EL_NAME = ['木','火','土','金','水'];
+const BRANCH_EL = [4,2,0,0,2,1,1,2,3,3,2,4];
+
+// 二十八元表(節入り日を1日目として、その日数までがその蔵干)
+const ZOKAN = {
+  '子':[['癸',99]],
+  '丑':[['癸',9],['辛',12],['己',99]],
+  '寅':[['戊',7],['丙',14],['甲',99]],
+  '卯':[['乙',99]],
+  '辰':[['乙',9],['癸',12],['戊',99]],
+  '巳':[['戊',5],['庚',14],['丙',99]],
+  '午':[['己',19],['丁',99]],
+  '未':[['丁',9],['乙',12],['己',99]],
+  '申':[['戊',10],['壬',13],['庚',99]],
+  '酉':[['辛',99]],
+  '戌':[['辛',9],['丁',12],['戊',99]],
+  '亥':[['甲',12],['壬',99]],
+};
+
+// ---- 太陽黄経(Meeusの簡易式) ----
+function jdFromDate(y,m,d,h){ // UT
+  if(m<=2){y-=1;m+=12;}
+  const A=Math.floor(y/100),B=2-A+Math.floor(A/4);
+  return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+h/24+B-1524.5;
+}
+function sunLon(jd){
+  const T=(jd-2451545)/36525;
+  const L0=280.46646+36000.76983*T+0.0003032*T*T;
+  const M=(357.52911+35999.05029*T-0.0001537*T*T)*Math.PI/180;
+  const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M)+(0.019993-0.000101*T)*Math.sin(2*M)+0.000289*Math.sin(3*M);
+  const om=(125.04-1934.136*T)*Math.PI/180;
+  let lon=L0+C-0.00569-0.00478*Math.sin(om);
+  return ((lon%360)+360)%360;
+}
+// 指定黄経になるJD(UT)を探す
+function findTerm(target, jdGuess){
+  let jd=jdGuess;
+  for(let i=0;i<50;i++){
+    let diff=target-sunLon(jd);
+    diff=((diff+540)%360)-180;
+    jd+=diff*365.2422/360;
+    if(Math.abs(diff)<1e-6)break;
+  }
+  return jd;
+}
+function jstDayNumber(jd){ return Math.floor(jd+0.5+9/24); } // JST日付の通し番号
+function dayNumber(y,m,d){ return jdFromDate(y,m,d,12)+0.5; } // 同じ基準の整数
+
+// 生年月日から命式
+function calc(y,m,d){
+  const dn = Math.round(jdFromDate(y,m,d,12));
+  // 直前の節入り(黄経315+30k)を探す
+  const jdNoonJST = jdFromDate(y,m,d,23.99-9); // その日の終わり(JST)時点で判定
+  const lon = sunLon(jdNoonJST);
+  let k = Math.floor(((lon-315+360)%360)/30); // 寅月=0
+  let target = (315+30*k)%360;
+  let termJd = findTerm(target, jdNoonJST-((lon-target+360)%360)*365.2422/360);
+  let termDay = jstDayNumber(termJd);
+  if(termDay>dn){ // 節入り当日より前なら前の月
+    k=(k+11)%12; target=(315+30*k)%360;
+    termJd=findTerm(target, termJd-30); termDay=jstDayNumber(termJd);
+  }
+  const daysSince = dn-termDay+1;
+  // 年:立春前なら前年
+  let sy = y;
+  if(m<=2 && k>=10) sy=y-1; // 子・丑月(1〜2月の立春前)
+  const yIdx=((sy-4)%60+60)%60;
+  const yStem=yIdx%10, yBr=yIdx%12;
+  const mBr=(k+2)%12;
+  const mStem=((yStem%5)*2+2+k)%10;
+  const dIdx=((dn-11)%60+60)%60;
+  const dStem=dIdx%10, dBr=dIdx%12;
+  const zk = b => ZOKAN[BRANCHES[b]].find(([s,lim])=>daysSince<=lim)[0];
+  const day = STEMS[dStem];
+  const r = {
+    year: STEMS[yStem]+BRANCHES[yBr],
+    month: STEMS[mStem]+BRANCHES[mBr],
+    day: STEMS[dStem]+BRANCHES[dBr],
+    zokan: {year:zk(yBr), month:zk(mBr), day:zk(dBr)},
+    daysSince,
+  };
+  // 天中殺
+  const jun=(dIdx-dStem); // 旬の始まり(甲)
+  const b1=((jun%12)+12+10)%12;
+  r.tenchusatsu = BRANCHES[b1]+BRANCHES[(b1+1)%12];
+  // 人体図
+  r.jintai = {
+    head: mainStar(day, STEMS[yStem]),
+    chest: mainStar(day, r.zokan.month),
+    belly: mainStar(day, STEMS[mStem]),
+    right: mainStar(day, r.zokan.year),  // 表示右(東)
+    left: mainStar(day, r.zokan.day),     // 表示左(西)
+    shoulder: subStar(dStem, yBr), // 初年
+    rFoot: subStar(dStem, mBr),    // 中年
+    lFoot: subStar(dStem, dBr),    // 晩年
+  };
+  // 五行の数(陰占の干支6つ)
+  const els=[0,0,0,0,0];
+  [yStem,mStem,dStem].forEach(s=>els[STEM_EL[s]]++);
+  [yBr,mBr,dBr].forEach(b=>els[BRANCH_EL[b]]++);
+  r.gogyo=els; r.dayEl=EL_NAME[STEM_EL[dStem]];
+  return r;
+}
+
+const MAIN = {same:['貫索星','石門星'], out:['鳳閣星','調舒星'], kill:['禄存星','司禄星'], killed:['車騎星','牽牛星'], born:['龍高星','玉堂星']};
+function mainStar(dayStem, other){
+  const a=STEMS.indexOf(dayStem), b=STEMS.indexOf(other);
+  const ea=STEM_EL[a], eb=STEM_EL[b];
+  const pol = (a%2)===(b%2)?0:1;
+  const rel = ((eb-ea)+5)%5;
+  const key=['same','out','kill','killed','born'][rel];
+  return MAIN[key][pol];
+}
+// 十二大従星
+const SUB = ['天貴星','天恍星','天南星','天禄星','天将星','天堂星','天胡星','天極星','天庫星','天馳星','天報星','天印星']; // 長生から
+const CHOSEI = {0:11,1:6,2:2,3:9,4:2,5:9,6:5,7:0,8:8,9:3}; // 各日干の長生の支
+function subStar(dStem, br){
+  const start=CHOSEI[dStem];
+  const n = dStem%2===0 ? (br-start+12)%12 : (start-br+12)%12;
+  return SUB[n];
+}
+
+const NIKKAN={
+'甲':{img:'大樹',icon:'🌳',catch:'まっすぐ空へ伸びる、大きな木の人',
+ nature:'一度「こう」と決めたら、まっすぐ進む強さを持っています。曲がったことが苦手で、正義感があり、自然とまわりから頼られる存在。大きな木が周りに木陰をつくるように、人を守る力があります。',
+ aru:['頼まれると断れず、気づけば全部ひとりで抱えている','「ちゃんとしなきゃ」と自分にいちばん厳しい','一度決めたことは、途中で変えるのが苦手'],
+ body:'がんばりすぎると首・肩・目にこりが出やすく、めぐりが滞るとイライラしやすくなります。',
+ care:['朝、両手を空に向けてぐーっと伸びる','緑の多い場所をゆっくり歩く','「今日はここまで」と区切る日をつくる']},
+'乙':{img:'草花',icon:'🌷',catch:'風にしなやかに揺れる、草花の人',
+ nature:'やわらかく見えて、実はとても芯の強い人。踏まれても、また立ち上がる草花のような粘り強さがあります。人と人をつなぐのが上手で、その場の空気をやさしく整える力の持ち主です。',
+ aru:['相手の気持ちを先に考えて、自分のことは後回し','ひとりより、誰かと一緒のほうが力が出る','季節の変わり目に、心も体もゆらぎやすい'],
+ body:'気をつかいすぎると自律神経がゆらぎやすく、ため息や浅い呼吸が増えがちです。',
+ care:['好きな香りで深呼吸する時間をつくる','安心できる人と、目的のないおしゃべりを','体をねじるストレッチでめぐりを流す']},
+'丙':{img:'太陽',icon:'☀️',catch:'まわりを明るく照らす、太陽の人',
+ nature:'そこにいるだけで場が明るくなる、天性のムードメーカー。素直で裏表がなく、思ったことが顔に出ます。人を元気にする力を持っていて、あなたの笑顔に救われている人がたくさんいるはず。',
+ aru:['隠しごとや、うそが本当に苦手','楽しいとつい予定を詰め込みすぎる','元気な日と、電池切れの日の差が大きい'],
+ body:'熱がこもりやすく、のぼせや寝つきの悪さ、気分の上下として出やすいタイプです。',
+ care:['夜は照明を落として、気持ちをクールダウン','ぬるめのお風呂で、汗をかきすぎない程度に','予定のない「空白の日」をあえてつくる']},
+'丁':{img:'灯火',icon:'🕯️',catch:'暗闇をやさしく照らす、灯火の人',
+ nature:'静かに見えて、胸の奥に強い情熱を灯している人。感受性が豊かで、人の気持ちの小さな変化にも気づけます。ひとつのことに集中したときの力は、まわりが驚くほど。',
+ aru:['人の言葉を、あとからずっと考えてしまう','直感が当たることが多い','好きなことには時間を忘れて没頭する'],
+ body:'気持ちがそのまま体に出やすく、ドキドキしたり、眠りが浅くなったりしやすいタイプ。',
+ care:['寝る前のスマホを少しだけ早めに手放す','思ったことを紙に書いて、心を空っぽに','キャンドルや間接照明の、ほの暗い時間を']},
+'戊':{img:'山',icon:'⛰️',catch:'どっしりと動かない、山の人',
+ nature:'そばにいると安心できる、大きな包容力の持ち主。面倒見がよく、人が自然と集まってきます。慎重で、動き出すまでに時間はかかるけれど、一度動けば揺るがない安定感があります。',
+ aru:['頼られると、つい引き受けてしまう','新しいことを始めるまでに時間がかかる','気持ちをためこんで、あまり人に見せない'],
+ body:'胃腸にサインが出やすく、食べすぎやむくみ、体の重だるさとして表れがちです。',
+ care:['ひと口30回、よく噛んで食べる','甘いものは「ごほうび」の日だけに','食後にゆっくり歩いて、めぐりを動かす']},
+'己':{img:'田畑',icon:'🌾',catch:'たくさんの命を育てる、田畑の人',
+ nature:'人を育て、才能を引き出すのが上手な人。器用で多才、記憶力もよく、教えることに向いています。豊かな土が作物を育てるように、あなたのそばで人は自然と伸びていきます。',
+ aru:['「あの時ああ言えば…」と思い返しがち','人の世話を焼くのが好き','いろいろできるぶん、何でも引き受けてしまう'],
+ body:'考えすぎると胃腸や食欲に出やすく、なんとなくだるい日が続くことも。',
+ care:['温かいスープなど、胃にやさしい食事を','料理や手仕事など、手を動かして頭を休める','「考える時間」を決めて、それ以外は手放す']},
+'庚':{img:'鉄・原石',icon:'⚔️',catch:'まっすぐで力強い、鉄の人',
+ nature:'行動力があり、白黒はっきりした正直な人。仲間を大切にし、困っている人を放っておけない義理堅さがあります。困難にぶつかるほど、鍛えられて強くなっていくタイプです。',
+ aru:['考えるより先に体が動いている','言い方がストレートで、誤解されることがある','仲間のためなら、自分のことは後回し'],
+ body:'呼吸が浅くなりやすく、肌の荒れや便通のリズムにサインが出がちです。',
+ care:['1日1回、ゆっくり長く息を吐く','軽く汗をかく運動で、たまったものを出す','大根やれんこんなど白い食材を']},
+'辛':{img:'宝石',icon:'💎',catch:'磨かれるほど輝く、宝石の人',
+ nature:'美しいものを見分ける感性と、品のよさを持った人。繊細で、ていねいな暮らしを大切にします。宝石が磨かれて輝くように、経験を重ねるほど、あなたらしい魅力が増していきます。',
+ aru:['小さなひと言に、思った以上に傷つく','こだわりがあって、妥協するのが苦手','きれいなもの、上質なものに触れると元気になる'],
+ body:'肌・のど・乾燥にサインが出やすく、心が傷つくと体にも表れやすいタイプ。',
+ care:['肌と心の保湿をていねいに','お気に入りの器や服を、日常で使う','白湯や、のどを潤す飲みものを']},
+'壬':{img:'海・大河',icon:'🌊',catch:'どこまでも広がる、海の人',
+ nature:'自由を愛し、スケールの大きな発想ができる人。知恵があり、変化を楽しむ柔軟さを持っています。大河が流れ続けるように、ひとところにとどまらず、新しい世界へ進んでいく力があります。',
+ aru:['同じことの繰り返しが苦手','束縛されると、とたんに息苦しくなる','元気な時期と、ぐったりする時期の波がある'],
+ body:'冷えやすく、腰まわりの重さや、体力の波として出やすいタイプです。',
+ care:['腰・お腹・足首をあたためる','疲れる前に休む、を合言葉に','海や水辺で、ぼーっとする時間を']},
+'癸':{img:'雨・露',icon:'💧',catch:'静かに大地をうるおす、雨の人',
+ nature:'目立つことより、見えないところで支えることを選ぶ、やさしい人。物事の本質を見抜く洞察力と、こつこつ続ける努力の力を持っています。恵みの雨のように、あなたの存在が誰かをうるおしています。',
+ aru:['本音を言うまでに時間がかかる','人前に出るより、裏方のほうが落ち着く','気づくと、疲れを体にためこんでいる'],
+ body:'冷えやむくみが出やすく、疲れをためこんでから気づくことが多いタイプ。',
+ care:['シャワーで済ませず、湯船につかる','早めに眠って、エネルギーを貯める','黒豆・ひじきなど、黒い食材を']},
+};
+const CHUSHIN={
+'貫索星':{key:'自分軸',text:'自分のペースを何より大切にする人。周りに流されず、守るべきものをしっかり守れます。ひとりの時間で回復するタイプなので、自分だけの時間を予定に入れてあげましょう。'},
+'石門星':{key:'つながり',text:'人の輪の中で力を発揮する人。誰とでも分けへだてなく付き合え、仲間をまとめる力があります。やわらかい外見の奥に、ゆずれない芯を持っています。'},
+'鳳閣星':{key:'たのしむ',text:'人生を味わい、楽しむ天才。おいしいもの、自然、ありのままの自分を大切にします。あなたが楽しんでいると、周りも自然とゆるんでいきます。'},
+'調舒星':{key:'感性',text:'鋭い感性と、自分だけの世界を持つ人。こだわりや美意識が強く、表現することで輝きます。感じすぎて疲れたら、ひとりで静かに過ごす時間をつくってみましょう。'},
+'禄存星':{key:'愛',text:'人を喜ばせることが自分の喜びになる人。面倒見がよく、自然と人を惹きつける魅力があります。与えるのと同じくらい、受け取ることも大切にしてみましょう。'},
+'司禄星':{key:'コツコツ',text:'日々の積み重ねを大切にする、堅実な人。家庭や身近な人を守る力があり、続けることで大きな実りを手にします。あなたの「いつも通り」が、誰かの安心です。'},
+'車騎星':{key:'行動',text:'思い立ったらすぐ動く、行動力の人。正直で働き者、スピード感があります。走り続けるタイプなので、休むことも「予定」に入れてあげて。'},
+'牽牛星':{key:'責任感',text:'きちんとしていて、期待に応えようとする誇り高い人。責任感が強く、信頼されます。「ちゃんとしなくていい場所」をひとつ持つと、ぐっと楽になります。'},
+'龍高星':{key:'冒険',text:'型にはまらず、未知の世界に惹かれる自由な人。学ぶこと、旅することで心が満たされます。いつもと違う道を歩くだけでも、エネルギーが戻ります。'},
+'玉堂星':{key:'知性',text:'学ぶこと、知ることが好きな知性の人。物事を筋道立てて考え、伝えるのが上手です。やさしく見守る母性のような温かさも持っています。'},
+};
+const GOGYO={
+'木':{organ:'肝・胆',theme:'めぐり・自律神経・目',color:'緑',
+ many:'「伸びる力」が強く、向上心にあふれています。そのぶん張りつめやすいので、ゆるめる時間を意識してみましょう。',
+ lack:'しなやかさや「伸びる力」を補うと◎。朝のストレッチ、緑の野菜、酸味のあるものを取り入れてみましょう。'},
+'火':{organ:'心・小腸',theme:'血のめぐり・こころ・睡眠',color:'赤',
+ many:'情熱と明るさにあふれています。熱がこもりやすいので、夜は静かにクールダウンしてみましょう。',
+ lack:'ぽかぽかした温かさや楽しさを補うと◎。日光浴、笑う時間、赤い食材を取り入れてみましょう。'},
+'土':{organ:'脾・胃',theme:'消化・水分代謝・安定',color:'黄',
+ many:'安定感と包容力があります。ためこみやすいので、食べすぎや考えすぎに気をつけましょう。',
+ lack:'どっしりした安定感を補うと◎。決まった時間の食事、温かい食べもの、よく噛むことを大切にしてみましょう。'},
+'金':{organ:'肺・大腸',theme:'呼吸・肌・手放す力',color:'白',
+ many:'意志が強く、筋を通す人。乾燥しやすいので、肌とのどのうるおいを大切にしてみましょう。',
+ lack:'「手放す力」を補うと◎。深い呼吸、不要なものの片づけ、白い食材を取り入れてみましょう。'},
+'水':{organ:'腎・膀胱',theme:'冷え・エネルギーの貯え・知恵',color:'黒',
+ many:'知恵と柔軟さがあります。冷えや考えすぎに気をつけて、体をあたためてあげましょう。',
+ lack:'エネルギーを「貯える力」を補うと◎。早寝、湯船、黒い食材(黒豆・ごま・海藻)を取り入れてみましょう。'},
+};
+const TCS={
+'子丑':'自分の力で道を切りひらく、パイオニアの人。年齢を重ねるほど実りが増えていきます。',
+'寅卯':'現実的で行動派。自分の手で形にしていく力を持っています。',
+'辰巳':'大きなエネルギーの持ち主。波があるほど力に変えていける人です。',
+'午未':'人のために力を尽くせる人。精神的な豊かさを大切にします。',
+'申酉':'忙しいほどいきいきする人。いくつものことを同時にこなす力があります。',
+'戌亥':'理想と精神性を大切にする人。ほかの人にはない自由な発想を持っています。',
+};
+
+const ELC={
+'木':{trait:'がんばる力・伸びる力',emo:'イライラや我慢',season:'春',food:'春菊・セロリ・柑橘・お酢',act:'伸びやストレッチ、外をゆっくり歩く',night:'23時までに眠って、めぐりを休ませる'},
+'火':{trait:'情熱・明るさ',emo:'はしゃぎすぎや、そわそわする不安',season:'夏',food:'トマト・なつめ・少しの苦味(ゴーヤ・緑茶)',act:'声を出して笑う、ゆったり呼吸する',night:'寝る前は照明を落として、心を静める'},
+'土':{trait:'受けとめる力・消化する力',emo:'考えすぎや心配',season:'梅雨・季節の変わり目',food:'かぼちゃ・さつまいも・山いも・お米',act:'よく噛んで食べる、食後に少し歩く',night:'寝る3時間前までに夕食を終える'},
+'金':{trait:'けじめをつける力・手放す力',emo:'さみしさや悲しみ',season:'秋',food:'大根・れんこん・梨・白ごま',act:'深呼吸、片づけ、軽く汗をかく',night:'のど・肌を保湿してから眠る'},
+'水':{trait:'貯える力・ねばる力',emo:'不安やおそれ',season:'冬',food:'黒豆・黒ごま・海藻・くるみ',act:'腰と足元をあたためる、湯船につかる',night:'いつもより30分早く眠る'},
+};
+const STAR_HABIT={
+'貫索星':['ひとりで抱え込みやすく、弱音を吐かずにがんばってしまう','「ひとりの時間」を予定に入れて、ちゃんと回復させる'],
+'石門星':['人に合わせて動くことが多く、気づかないうちに気疲れをためやすい','人と会った日は、ひとりでほっとする時間をセットに'],
+'鳳閣星':['楽しいことやおいしいものが好きで、食べすぎや夜ふかしになりやすい','楽しみは「昼」にしてみましょう。夜はゆるめる時間にする'],
+'調舒星':['感受性が強く、感じたことを内側にためこみやすい','書く・描く・歌うなど、感じたことを外に出す'],
+'禄存星':['人のために動きすぎて、自分のケアが後回しになりやすい','自分のためだけの時間を「予約」して守る'],
+'司禄星':['コツコツ型で、疲れや気持ちもいつの間にかためこみやすい','週に1回「何もしない日」で、たまったものをリセット'],
+'車騎星':['じっとしていられず、休む前に動いてしまう','休むことも「予定」として、先に手帳に書き込む'],
+'牽牛星':['責任感から「ちゃんと」を続けて、緊張がとけにくい','「ちゃんとしなくていい場所」をひとつ持つ'],
+'龍高星':['好奇心のままに動いて、食事や睡眠のリズムが乱れやすい','起きる時間と朝ごはんだけは毎日そろえる'],
+'玉堂星':['頭を使う時間が長く、考えすぎて体が置き去りになりやすい','1時間に1回は立ち上がって、体に意識を戻す'],
+};
+const ELCOL={'木':'#8fd19e','火':'#f4a3a3','土':'#e9c87a','金':'#c9ccd6','水':'#8cc8e8'};
+// ===== ここから年運・月運 =====
+const PT={'天馳星':1,'天極星':2,'天報星':3,'天胡星':4,'天庫星':5,'天印星':6,'天恍星':7,'天堂星':8,'天貴星':9,'天南星':10,'天禄星':11,'天将星':12};
+const UN={
+'貫索星':['自分のペースを守る','まわりに合わせるより、自分のやり方に戻ると力が出やすい時期。続けたいことを、ひとつ決めてみましょう。','ひとりでがんばりすぎて、肩や背中がかたくなりやすいとき。ひとりで休む時間も一緒に予定へ。'],
+'石門星':['人とつながる','仲間や協力者とのご縁が動きやすい時期。ひとりで進めていたことを、誰かに相談してみるのもおすすめです。','人に合わせる時間が増えて、気疲れがたまりやすいとき。会った日の夜は、静かに過ごしてみましょう。'],
+'鳳閣星':['ゆるんで楽しむ','自然体でいるほど流れにのりやすい時期。好きなこと、おいしいもの、ゆったりした時間を味わってみましょう。','楽しい予定が続いて、食べすぎや夜ふかしになりやすいとき。胃腸を休める日をはさんでみましょう。'],
+'調舒星':['感じたことを形にする','感性がこまやかになる時期。書く、描く、つくるなど、ひとりで表現する時間が合っています。','いつもより敏感になって、眠りや気分がゆらぎやすいとき。音や光を減らす時間をつくってみましょう。'],
+'禄存星':['与えて、受け取る','人の役に立つことや、人との出会いが増えやすい時期。喜んでもらえたことを、素直に受け取ってみましょう。','人のために動いて、自分のケアが後回しになりやすいとき。自分の時間を先に予約しておくのがおすすめです。'],
+'司禄星':['コツコツ積み重ねる','準備や整理、暮らしを整えることが実になりやすい時期。小さなことを毎日続けてみましょう。','疲れに気づかないまま、ためこみやすいとき。週に1日、何もしない日をつくってみましょう。'],
+'車騎星':['動いて進める','スピード感が出て、迷っていたことが動きやすい時期。まず小さく始めてみましょう。','動きすぎて、あとからどっと疲れが出やすいとき。休む日も先に手帳へ書いておくと安心です。'],
+'牽牛星':['きちんと整える','役割や信用に関わることが増えやすい時期。約束や書類など、ひとつずつていねいに進めてみましょう。','気を張る時間が長くなり、体がこわばりやすいとき。力をぬける場所と時間を持ってみましょう。'],
+'龍高星':['新しい風を入れる','変化や新しい体験に心が動きやすい時期。学びや旅、いつもと違う道を選んでみるのもおすすめです。','生活のリズムが乱れやすいとき。起きる時間と朝ごはんだけは、そろえてみましょう。'],
+'玉堂星':['学んで深める','知識や経験を落ち着いて吸収できる時期。勉強やふり返り、教わることに時間を使ってみましょう。','考える時間が長くなり、体が置き去りになりやすいとき。こまめに立って、深呼吸をしてみましょう。']};
+// アドバイス：[仕事・学び, 人とのご縁, ひかえめに, 今月やってみたいこと, 毎日の小さな習慣]
+const AD={
+'貫索星':['手を広げるより、これだけは続けたいものをひとつ選んで、自分のやり方で育ててみましょう。','無理に予定を合わせなくても大丈夫。会いたい人と、ゆっくり会う時間を大切にしてみましょう。','意地を張って、ひとりで抱えこむこと。「手伝って」を早めに言えると楽になります。','やめたいことをひとつ手放して、自分の時間にあてる','朝いちばんの10分を、自分のためだけに使う'],
+'石門星':['人と組む、紹介しあう、コミュニティに参加するなど、誰かと一緒に進めることを選んでみましょう。','久しぶりの人に連絡してみるのもおすすめ。対等でいられる関係を大切に。','人に合わせすぎて、自分の希望を後回しにすること。返事は一晩おいてからでも大丈夫です。','気になっていた人に、自分から声をかけてみる','寝る前に、今日の自分の気持ちをひとこと書く'],
+'鳳閣星':['がんばって仕上げるより、楽しみながら続けられる形を探してみましょう。発信も自然な言葉で。','一緒に笑える人、気をつかわない人との時間を増やしてみましょう。','「まあいいか」が続いて、暮らしのリズムがゆるみすぎること。寝る時間だけは決めておくと安心です。','自然の中で、ごはんやお茶をゆっくり味わう','ひと口目を、味わってよく噛む'],
+'調舒星':['文章、デザイン、作品づくりなど、感性を使うことに時間をとってみましょう。完成度より、まず外に出すことを。','わかってくれる少人数との時間が合っています。大人数の集まりは、短めでも大丈夫です。','細かい言葉を気にしすぎること。疲れた日は、大事な話や決めごとを翌日にまわしてみましょう。','感じたことを、書く・描く・つくるで1つ形にする','ひとりで静かに過ごす15分をつくる'],
+'禄存星':['お客さまや身近な人に喜ばれることを、無理のない範囲で形にしてみましょう。お金の出入りも一度見直しておくと安心です。','出会いが広がりやすいとき。与えるだけでなく、「ありがとう」と受け取ることも意識してみましょう。','頼まれごとを全部引き受けること。引き受ける数を先に決めておくのがおすすめです。','自分へのごほうびを、先に予定へ入れる','自分の体に触れて、ひと声かけるように手足をほぐす'],
+'司禄星':['記録、片づけ、仕組みづくりなど、あとで効いてくる準備に向いています。小さく続けてみましょう。','家族や近くにいる人との、いつもの時間をていねいに過ごしてみましょう。','心配から、ものや予定をためこむこと。月に一度、減らす日をつくってみましょう。','引き出しひとつ、フォルダひとつから整理する','家計や体調を、1行だけメモする'],
+'車騎星':['考えこむ前に、小さく試してみましょう。期限を短く区切ると、集中しやすくなります。','思ったことをまっすぐ伝えやすいとき。伝える前にひと呼吸おくと、やわらかく届きます。','勢いのまま予定を詰めこむこと。動いた翌日は、軽めの予定にしてみましょう。','止まっていたことを、まず30分だけ動かす','寝る前に、足首とふくらはぎをほぐす'],
+'牽牛星':['肩書き、資格、契約、書類など、信用につながることを整えてみましょう。','礼儀や約束を大切にするほど、信頼が育ちやすいとき。できない約束は、早めに相談を。','完璧を目指して、休めなくなること。「8割でよし」にする日をつくってみましょう。','先のばしにしていた書類や連絡を、ひとつ終える','肩をすくめて、ふっと落とす動きを3回'],
+'龍高星':['新しい分野にふれる、場所を変える、やり方を見直すなど、変えてみることが刺激になります。','いつもと違う世界の人との出会いを楽しんでみましょう。遠くのご縁もおすすめです。','あれこれ始めて、途中で息切れすること。変えるのは一度にひとつずつがちょうどいいです。','行ったことのない場所へ出かけてみる','起きる時間をそろえて、朝の光を浴びる'],
+'玉堂星':['学び直し、テキストづくり、教える準備など、知識を深めて言葉にすることに向いています。','先生や先輩、年上の人から教わる時間を持ってみましょう。','調べるだけで終わること。学んだことを、ひとつ試すところまで進めてみましょう。','読みたかった本や講座を、ひとつ選んで進める','1時間に1回、立って深呼吸する']};
+const adBox=(t,a)=>`<div class="ad"><span class="lb">${t}</span><dl>${a.map(([h,x])=>`<dt>${h}</dt><dd>${x}</dd>`).join('')}</dl></div>`;
+const lowOf=t=>G5[t.indexOf(Math.min(...t))];
+const enTx=n=>n>=9?'エネルギーは大きめ。動いて使うほうがめぐりやすいので、体を動かす時間をつくってみましょう。':n>=5?'エネルギーはほどよいくらい。動く日と休む日のメリハリを意識してみましょう。':'エネルギーは静かで繊細。量をこなすより、休息をたっぷりとって感覚を大切にしてみましょう。';
+const G5=['木','火','土','金','水'],EC=G5.map(e=>ELCOL[e]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const elOf=gz=>[STEM_EL[STEMS.indexOf(gz[0])],BRANCH_EL[BRANCHES.indexOf(gz[1])]];
+const sum=(a,b)=>a.map((v,i)=>v+b[i]);
+const cnt=gz=>{const g=[0,0,0,0,0];elOf(gz).forEach(e=>g[e]++);return g};
+const dot=e=>`<span class="el" style="background:${EC[e]}">${G5[e]}</span>`;
+const kak=a=>a.map(i=>`「${G5[i]}」`).join('');
+const yearGZ=sy=>{const i=((sy-4)%60+60)%60;return STEMS[i%10]+BRANCHES[i%12]};
+const toDate=dn=>{const d=new Date((dn-2440588)*864e5);return [d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()]};
+// 算命学の1年（立春〜）の12か月。節入り日はアプリと同じ太陽黄経で計算
+function monthsOf(sy){
+  const ys=((sy-4)%10+10)%10,st=[];
+  for(let k=0;k<13;k++)st.push(jstDayNumber(findTerm((315+30*k)%360,jdFromDate(sy,2,4,0)+k*30.44)));
+  return Array.from({length:12},(_,k)=>({gz:STEMS[((ys%5)*2+2+k)%10]+BRANCHES[(k+2)%12],from:toDate(st[k]),to:toDate(st[k+1]-1)}));
+}
+function period(day,tcs,gz){const sub=subStar(STEMS.indexOf(day),BRANCHES.indexOf(gz[1]));return{gz,star:mainStar(day,gz[0]),sub,pt:PT[sub],t:tcs.includes(gz[1])}}
+
+function penta(base,add,label){
+  const tot=add?sum(base,add):base,mx=Math.max(4,...tot),cx=170,cy=152,R=88;
+  const at=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
+  const pts=v=>v.map((n,i)=>at(i,R*(.1+.9*n/mx)).map(x=>x.toFixed(1)).join()).join(' ');
+  const ring=f=>`<polygon points="${G5.map((_,i)=>at(i,R*f).map(x=>x.toFixed(1)).join()).join(' ')}" fill="none" stroke="#d3e8ef" stroke-width="1.2"/>`;
+  return `<svg class="pg" viewBox="0 0 340 290" role="img" aria-label="${label} ${G5.map((e,i)=>e+tot[i]).join(' ')}">${[.1,.4,.7,1].map(ring).join('')}
+  <polygon points="${pts(base)}" fill="#a2e8ff" fill-opacity=".5" stroke="#5cbcd8" stroke-width="2.4" stroke-linejoin="round"/>
+  ${add?`<polygon points="${pts(tot)}" fill="none" stroke="#c39344" stroke-width="2.6" stroke-dasharray="7 5" stroke-linejoin="round"/>`:''}
+  ${G5.map((e,i)=>{const[x,y]=at(i,R+31);return `<circle cx="${x}" cy="${y}" r="20" fill="${EC[i]}"/><path d="M${x-13} ${y-6}q3-7 9-9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><text x="${x}" y="${y+6}" font-size="17" font-weight="700">${e}</text>`+
+   `<text x="${x+(i==0?44:i<3?0:0)}" y="${i==0?y+6:y+38}" font-size="15" font-weight="700">${base[i]}${add&&add[i]?`<tspan fill="#8f6a1c">＋${add[i]}</tspan>`:''}</text>`}).join('')}</svg>
+  ${add?`<div class="key"><span><i></i>命式</span><span><i class="g"></i>${label}を重ねた形</span></div>`:''}`;
+}
+function balText(base,add,w){ // 重ねたときの読み取り
+  const tot=sum(base,add),mx=Math.max(...tot),mn=Math.min(...tot);
+  const ad=G5.map((_,i)=>i).filter(i=>add[i]),fill=ad.filter(i=>!base[i]),top=tot.map((v,i)=>v==mx?i:-1).filter(i=>i>=0),low=tot.map((v,i)=>v==mn?i:-1).filter(i=>i>=0);
+  let h=`<p style="text-align:center">加わる五行　${ad.map(i=>dot(i)+(add[i]>1?` ×${add[i]}`:'')).join(' ')}</p>`;
+  if(fill.length)h+=`<p>命式にない${kak(fill)}が、${w}の気として入ってきます。ふだん手薄な${fill.map(i=>GOGYO[G5[i]].theme.split('・')[0]).join('や')}に、目を向けやすい時期です。</p>`;
+  h+=`<p>重ねると、多めになるのは${kak(top)}。${top.length<3?top.map(i=>`${ELC[G5[i]].trait}が高まる一方で、${ELC[G5[i]].emo}が出やすいことがあります。`).join(''):'大きなかたよりが少なく、まとまった形です。'}</p>`;
+  const c=low.slice(0,2);
+  h+=`<p>${mn?'控えめなのは':'まだ手薄なのは'}${kak(low)}。暮らしの中で補ってみましょう。</p><ul>${c.map(i=>`<li>${G5[i]}：${ELC[G5[i]].food}<br>${ELC[G5[i]].act}</li>`).join('')}</ul>`;
+  return h;
+}
+function unBox(p,w){const u=UN[p.star];return `<div class="un"><span class="k">${p.gz}</span><span><strong>${p.star}</strong><br>${u[0]}</span><span class="ge"><span>${p.sub}</span><i><s style="width:${p.pt/12*100}%"></s></i><b>${p.pt}</b></span></div>
+ ${p.t?`<div class="tk"><span class="lb">天中殺の${w}</span><p>新しく広げるより、整える・ふり返る・休むのに向く時期です。体のメンテナンスを先に予定へ入れてみましょう。</p></div>`:''}
+ <p>${u[1]}</p><p>${enTx(p.pt)}</p><h3>からだの傾向</h3><p>${u[2]}</p>`}
+
+// ===== 状態と描画 =====
+const td=new Date(),T0=[td.getFullYear(),td.getMonth()+1,td.getDate()];
+const cur=(()=>{const c=calc(...T0),k=(BRANCHES.indexOf(c.month[1])+10)%12,sy=yearGZ(T0[0])==c.year?T0[0]:T0[0]-1;return{sy,k}})();
+let S={n:'',b:[1990,6,10],sy:cur.sy,k:cur.k,ex:true},R,last='';
+const fill=(id,a,b,v)=>{$(id).innerHTML=Array.from({length:b-a+1},(_,i)=>`<option${a+i==v?' selected':''}>${a+i}</option>`).join('')};
+const days=v=>fill('dd',1,new Date(+$('yy').value,+$('mm').value,0).getDate(),v);
+function form(){fill('yy',1920,T0[0],S.b[0]);fill('mm',1,12,S.b[1]);days(S.b[2]);$('nm').value=S.n}
+function you(){return S.n?esc(S.n)+'さん':'あなた'}
+function natal(){
+  R=calc(...S.b);const j=R.jintai,N=NIKKAN[R.day[0]],C=CHUSHIN[j.chest],H=STAR_HABIT[j.chest],g=R.gogyo,de=R.dayEl;
+  $('smp').hidden=!S.ex;
+  $('t1').textContent=(S.n?S.n+'さんの':'')+'命式';
+  $('ka').innerHTML=[['日','day'],['月','month'],['年','year']].map(([l,k],i)=>{const e=elOf(R[k]);return `<div class="${i?'':'me'}"><small>${l}</small>${[0,1].map(q=>`<b>${R[k][q]}${dot(e[q])}</b>`).join('')}<small>蔵干 ${R.zokan[k]}</small></div>`}).join('');
+  $('jt').innerHTML=[null,['頭',j.head],['初年',j.shoulder,'s'],['左手',j.left],['胸・中心',j.chest,'c'],['右手',j.right],['晩年',j.lFoot,'s'],['腹',j.belly],['中年',j.rFoot,'s']].map(x=>x?`<div class="${x[2]||''}"><small>${x[0]}</small>${x[1]}${x[2]=='s'?`<small>${PT[x[1]]}点</small>`:''}</div>`:'<div></div>').join('');
+  $('tc').textContent=R.tenchusatsu+'天中殺';$('tct').textContent=TCS[R.tenchusatsu];
+  $('p0').innerHTML=penta(g,null,'全体');$('ct').innerHTML=`日干の五行 ${dot(G5.indexOf(de))}。数が少なくても、いちばん大切に見たいところです。`;
+  const mx=Math.max(...g),many=g.map((v,i)=>v==mx?i:-1).filter(i=>i>=0),no=g.map((v,i)=>v?-1:i).filter(i=>i>=0);
+  $('b0').innerHTML=(mx>1?`<h3>多めの五行 ${many.map(dot).join(' ')}</h3>`+many.map(i=>`<p>${GOGYO[G5[i]].many}</p>`).join(''):'')+
+   (no.length?`<h3>命式にない五行 ${no.map(dot).join(' ')}</h3>`+no.map(i=>`<p>${GOGYO[G5[i]].lack}</p>`).join(''):`<h3>5つの五行がそろっています</h3><p>かたよりの少ない形です。季節や暮らし方による今の変化を、ていねいに見てみましょう。</p>`);
+  const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  $('tx').innerHTML=`<p class="catch">${N.catch}</p><p style="text-align:center">日干 ${R.day[0]}（${N.img}）　${dot(G5.indexOf(de))}</p>
+  <h3>体質</h3><p>${N.body}</p><p>中心にあるのは「${de}」。東洋医学では${GOGYO[de].organ}とつながり、${GOGYO[de].theme}に目を向けたい五行です。${ELC[de].season}はゆらぎやすいので、少し早めに整えてみましょう。</p>
+  <h3>癖</h3>${ul(N.aru)}<p>こころのまんなかに「${j.chest}」を持つ${you()}は、${H[0]}ところがあります。</p>
+  <h3>傾向</h3><p>${N.nature}</p><p>${C.text}</p>
+  <h3>整えるヒント</h3>${ul([...N.care,H[1]])}`;
+  const E=ELC[de];$('a0').innerHTML=adBox('毎日のアドバイス',[['朝',E.act],['食事',E.food+'を、無理のない範囲で'],['夜',E.night],['こころ',`${E.emo}が続くときは、休むタイミングのお知らせかもしれません。${E.trait}を取り戻す時間をつくってみましょう。`]]);
+}
+function luck(){
+  const d=R.day[0],yg=yearGZ(S.sy),M=monthsOf(S.sy),P=M.map(m=>period(d,R.tenchusatsu,m.gz)),Y=period(d,R.tenchusatsu,yg),m=M[S.k],p=P[S.k],f=a=>`${a[0]}年${a[1]}月${a[2]}日`,cy=cnt(yg),cm=cnt(m.gz);
+  $('yl').textContent=S.sy+'年';$('yp').disabled=S.sy<=1930;$('yn').disabled=S.sy>=2090;
+  $('yd').textContent=`${f(M[0].from)}〜${f(M[11].to)}${S.sy==cur.sy?'（今の年運）':''}`;
+  $('yb').innerHTML=unBox(Y,'年');$('p1').innerHTML=penta(R.gogyo,cy,'年');$('b1').innerHTML=balText(R.gogyo,cy,'年');
+  $('mh').textContent=S.sy+'年の月運';
+  $('ms').innerHTML=M.map((x,i)=>`<button data-k="${i}" aria-pressed="${i==S.k}" aria-label="${x.from[1]}月 ${x.gz} ${P[i].star}${P[i].t?' 天中殺':''} エネルギー${P[i].pt}"><b>${x.from[1]}月</b><span>${x.gz}</span><span>${P[i].star}</span><span class="t">${P[i].t?'天中殺':S.sy==cur.sy&&i==cur.k?'今月':'　'}</span><i><s style="width:${P[i].pt/12*100}%"></s></i></button>`).join('');
+  $('md').innerHTML=`<b style="font-size:20px">${m.from[0]}年${m.from[1]}月</b><br><span class="note">${m.from[1]}月${m.from[2]}日〜${m.to[1]}月${m.to[2]}日</span>`;
+  $('mb').innerHTML=unBox(p,'月');const ym=sum(cy,cm);$('p2').innerHTML=penta(R.gogyo,ym,'年と月');$('b2').innerHTML=balText(R.gogyo,ym,'年と月');
+  const A=AD[Y.star],B=AD[p.star],lw=lowOf(sum(R.gogyo,ym));
+  const aY=[['仕事・学び',(Y.t?'この年は広げるより、土台を整える気持ちで。':'')+A[0]],['人とのご縁',A[1]],['ひかえめにしたいこと',A[2]]];
+  const aM=[['やってみたいこと',B[3]+(p.t?'（天中殺の月なので、無理のない範囲で）':'')],['毎日の小さな習慣',B[4]],['体をいたわる日',p.pt>=9?'動ける月だからこそ、週に1日は早く切り上げる日を':p.pt>=5?'週に1〜2日、予定を入れない夜を':'週の半分は、早めに休む夜を'],['夜の過ごし方',`手薄な「${lw}」を補うつもりで、${ELC[lw].night}`]];
+  $('a1').innerHTML=adBox('この年のアドバイス',aY);$('a2').innerHTML=adBox('この月のアドバイス',aM);
+  const at=a=>a.map(([h,x])=>`・${h}：${x}`).join('\n');
+  const N=NIKKAN[d],j=R.jintai,q=g=>G5.map((e,i)=>e+g[i]).join('・');
+  last=[`${S.n?S.n+'さん ':''}${f(S.b)}生まれ`,`命式：日 ${R.day}／月 ${R.month}／年 ${R.year}`,`中心星：${j.chest}　${R.tenchusatsu}天中殺`,`全体の五行：${q(R.gogyo)}`,'',`体質：${N.body}`,`癖：${N.aru.join('／')}`,`傾向：${CHUSHIN[j.chest].text}`,'',`${S.sy}年 ${yg} ${Y.star}・${Y.sub}（${Y.pt}）${Y.t?' 天中殺':''}`,`テーマ：${UN[Y.star][0]}`,`五行（命式＋年）：${q(sum(R.gogyo,cy))}`,at(aY),'',`${m.from[0]}年${m.from[1]}月 ${m.gz} ${p.star}・${p.sub}（${p.pt}）${p.t?' 天中殺':''}`,`テーマ：${UN[p.star][0]}`,`五行（命式＋年＋月）：${q(sum(R.gogyo,ym))}`,at(aM)].join('\n');
+  $('out').hidden=true;$('cm').textContent='';
+}
+const go=id=>$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('yy').onchange=$('mm').onchange=()=>days(Math.min(+$('dd').value,new Date(+$('yy').value,+$('mm').value,0).getDate()));
+$('f').onsubmit=e=>{e.preventDefault();S={...S,n:$('nm').value.trim(),b:['yy','mm','dd'].map(i=>+$(i).value),ex:false};natal();luck();go('s1')};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('yp').onclick=()=>{S.sy--;luck()};$('yn').onclick=()=>{S.sy++;luck()};
+$('ms').onclick=e=>{const b=e.target.closest('button');if(b){S.k=+b.dataset.k;luck();$('ms').children[S.k].focus({preventScroll:true});go('md')}};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(last);$('cm').textContent='コピーしました'}catch(e){$('out').value=last;$('out').hidden=false;$('out').select();$('cm').textContent='下の文を長押しでコピーしてみてください'}};
+if(window.self===window.top){$('pr').hidden=false;$('pr').onclick=()=>print()}
+const h=window.claude?.hot;h?.snapshot?.(()=>({...S,d:[$('nm').value,+$('yy').value,+$('mm').value,+$('dd').value]}));
+const start=d=>{if(d?.b)S={n:d.n,b:d.b,sy:d.sy,k:d.k,ex:d.ex};form();if(d?.d){$('nm').value=d.d[0];$('yy').value=d.d[1];$('mm').value=d.d[2];days(d.d[3])}natal();luck()};
+if(h?.ready)h.ready(start);else start(h?.data);
+}
+</script>
+</body></html>
