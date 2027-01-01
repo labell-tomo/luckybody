@@ -65,7 +65,7 @@ select,input{display:block;width:100%;min-height:48px;font-size:16px;padding:8px
 <button class="go">命式と運を見る</button>
 </form>
 <style>.pt{text-align:center;margin:12px 0 0}.pt button,.pt a{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;border:1.8px solid var(--blue-d);background:#fff;color:var(--blue-d);font-weight:700;text-decoration:none}</style>
-<div class="pt"><button type="button" id="pr2" hidden>PDFにして保存</button><a id="pl" hidden href="https://labell-tomo.github.io/luckybody/" target="_blank" rel="noopener">PDF保存は公開ページでひらく</a></div>
+<div class="pt"><button type="button" id="im" hidden>画像で保存</button><a id="pl" hidden href="https://labell-tomo.github.io/luckybody/" target="_blank" rel="noopener">画像の保存は公開ページでひらく</a></div>
 <p class="note" id="smp" style="text-align:center">いまは例（1990年6月10日生まれ）を表示しています。入力した内容はどこにも送信・保存されません。</p>
 
 <style>
@@ -173,7 +173,8 @@ nav button:hover{background:var(--pale)}
 .ac{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:30px 0 8px}
 .ac button[hidden],.pt [hidden]{display:none}.ac button{min-height:48px;padding:0 26px;border-radius:999px;border:1.8px solid var(--blue-d);background:#fff;color:var(--blue-d);font-weight:700}
 footer{text-align:center;padding-top:16px}
-@media print{
+</style>
+<style id="pcss" media="print">
 @page{size:A4 portrait;margin:12mm}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html{font-size:16px}html.ios{font-size:13.5px}
@@ -211,9 +212,36 @@ li{padding:0.0945rem 0 0.0945rem 1.4173rem}li::before{top:0.4724rem;left:0.2362r
 .yr{grid-template-columns:3.3071rem minmax(0,1fr);padding:0.4488rem 0;gap:0 0.4724rem}.yr>b{font-size:1.0833rem}.yr small{font-size:0.7917rem}.yr>div{display:grid;grid-template-columns:minmax(0,1fr) 14.6457rem;align-items:center}.yr>div>strong{grid-column:1;grid-row:1}.yr>div>.lb{grid-column:1;justify-self:end;grid-row:1;margin-right:0.7087rem;padding:0.0472rem 0.7087rem}.yr>div>.ge{grid-column:2;grid-row:1;max-width:none}.yr>div>p{grid-column:1/-1;font-size:0.8333rem;line-height:1.45;margin:0}
 #s8{font-size:1.0417rem}#s8 .ad{padding:1.4173rem 1.6535rem}#s8 .ln{margin:1.6535rem auto;font-size:1.0833rem;padding:0.9449rem 1.1811rem}.ln{margin:1.1811rem auto;max-width:18.8976rem;padding:0.7087rem 1.1811rem}.pf{display:block!important;text-align:center;margin-top:2.3622rem}
 section,.ad,.cd,.yr,.tk,.un,.pg,.g4,.ka,.jt{break-inside:avoid;page-break-inside:avoid}#s0{break-inside:auto;page-break-inside:auto}
-}
 </style>
-<div class="ac"><button id="pr" hidden>PDFにして保存</button></div>
+<style>
+#mk{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:#ffffffe6}#mk[hidden]{display:none}
+#mk>div{width:100%;max-width:340px;background:#fff;border:1.8px solid #a9d8e6;border-radius:34px 28px 36px 26px;padding:26px 22px;text-align:center}
+#mk b{display:block;font-size:19px}#mk p{font-size:14px;color:var(--sub)}
+#pv{display:block;height:min(44vh,420px);width:auto;margin:10px auto 4px;border:1.4px solid var(--line);border-radius:14px}
+#mk button,#mk a{display:block;width:100%;min-height:48px;margin-top:10px;padding:10px;border-radius:999px;border:1.8px solid var(--blue-d);background:#fff;color:var(--blue-d);font-weight:700;text-decoration:none}#mk [hidden]{display:none}
+#mk #sh{background:var(--blue);border-color:var(--blue);color:#1d5264}#mk #cl{border-color:transparent;color:var(--sub)}
+@media print{#mk{display:none!important}}
+</style>
+<style>
+#card{display:none;flex-direction:column;justify-content:space-between;position:fixed;left:-400px;top:0;width:360px;height:640px;padding:18px 20px 46px;background:#fff;color:#3d4a4f;font-size:12px;line-height:1.5;overflow:hidden;text-align:center}
+#card p{margin:0}#card .bb{position:absolute;left:0;top:0;width:360px;height:640px}
+#card>div{position:relative}#card img{display:block;width:72px;height:auto;margin:0 auto}
+#card .c1{font:600 20px/1.1 "Dancing Script",cursive;color:#c39344;margin-top:3px}
+#card .c2t{font-weight:700;line-height:30px;white-space:nowrap}#card .c3{font-size:11px;color:#61747b}
+#card .ty{background:#dff6fd;border-radius:26px 22px 28px 20px;padding:8px 10px 9px}#card .ty b{display:block;font-size:17px;color:#8f6a1c;line-height:1.45}#card .ty p{font-size:11px;white-space:nowrap}
+#card .el{width:20px;height:20px;font-size:11px}
+#card .mid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;align-items:center;text-align:left}#card .mid .pg{width:150px;max-width:none}
+#card .hd{display:block;font-size:12px;font-weight:700;color:#1f7f9e}#card .mid p{font-size:11.5px;line-height:1.5;margin-bottom:5px}
+#card .yr2{border:1.6px solid #c39344;border-radius:24px 20px 26px 22px;padding:8px 10px}#card .yr2 b{display:block;font-size:18px;line-height:1.4}
+#card .mo{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:6px 0 4px}#card .mo i{display:block;height:23px;border-radius:50%;border:1.3px solid #d5e6ec;font-style:normal;font-size:11px;line-height:20.5px;color:#61747b}
+#card .mo .a,#card .lg .a{background:#8fdcf3;border-color:#8fdcf3;color:#1d5264;font-weight:700}#card .mo .z,#card .lg .z{background:#fbf1dc;border-color:#d9b77c;color:#8f6a1c;font-weight:700}
+#card .lg{font-size:10.5px;color:#61747b}#card .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.3px solid;margin:0 4px -1px 0}#card .lg span+span{margin-left:14px}
+#card .th{background:#eefaff;border-radius:22px 26px 20px 24px;padding:9px 14px;text-align:left}#card .th div{display:grid;grid-template-columns:48px minmax(0,1fr);margin-top:3px}#card .th div b{color:#1f7f9e;font-size:11.5px}#card .th div span{font-size:11.5px;line-height:1.5}
+#card .ft{position:absolute;left:0;right:0;bottom:23px;font-size:10.5px;color:#61747b}
+</style>
+<div id="card" aria-hidden="true"></div>
+<div id="mk" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><div><b id="mt" role="status"></b><p id="mp"></p><img id="pv" alt="できあがった画像" hidden><button id="sh" hidden>LINEなどに送る・保存する</button><a id="dl" hidden>この端末に保存する</a><button id="pf" hidden>印刷画面でつくる</button><button id="cl" hidden>とじる</button></div></div>
+<div class="ac"><button id="pr" hidden>くわしい版をPDFで保存（9ページ）</button></div>
 <footer class="note"><p>五行の数は、干支の文字（年・月・日の6文字）を数えています。年運では年の2文字、月運では年と月の4文字を重ねています。</p><p>年は立春、月は節入り日で切りかわります。体質の傾向を知るためのもので、医療の代わりではありません。</p></footer>
 </main>
 <script>
@@ -538,7 +566,7 @@ let T0,cur;
 function today(){const t=new Date();T0=[t.getFullYear(),t.getMonth()+1,t.getDate()];const m=BRANCHES.indexOf(calc(...T0).month[1])||12;cur={y:m==12&&T0[1]==1?T0[0]-1:T0[0],m}}
 today();
 const auto0=()=>({vy:T0[0],vm:cur.y==T0[0]?cur.m:1,auto:true});
-let S={n:'',b:[1990,6,10],...auto0(),ex:true},R;
+let S={n:'',b:[1990,6,10],...auto0(),ex:true},R,V;
 // 1月〜12月。1月（丑月）は、算命学では前の年の月
 const calYear=y=>[{...monthsOf(y-1)[11],yg:yearGZ(y-1)},...monthsOf(y).slice(0,11).map(m=>({...m,yg:yearGZ(y)}))];
 const fill=(id,a,b,v)=>{$(id).innerHTML=Array.from({length:b-a+1},(_,i)=>`<option${a+i==v?' selected':''}>${a+i}</option>`).join('')};
@@ -582,6 +610,7 @@ function luck(){
   $('mb').innerHTML=unBox(p,'月');const ym=sum(cnt(m.yg),cm);$('p2').innerHTML=penta(R.gogyo,ym,'年と月');$('b2').innerHTML=balText(R.gogyo,ym,'年と月');
   const SN=NIKKAN[d],SC=R.jintai.chest,g=R.gogyo,mn=Math.min(...g),lo=g.map((v,i)=>v==mn?i:-1).filter(i=>i>=0),L0=G5[lo[0]];
   const three=[['からだ',ELC[L0].act],['こころ',STAR_HABIT[SC][1]],[S.vy+'年',YK[Y.star]]];
+  V={three,Y,act,slow,lo};
   $('t0').textContent=(S.n?S.n+'さんの':'')+'まとめ';
   $('su').innerHTML=`<p class="catch">${SN.catch}</p><p class="note" style="text-align:center">${f(S.b)}生まれ</p><div class="g4"><div><small>生まれもった中心</small><b>${SN.img} ${dot(G5.indexOf(R.dayEl))}</b><p>${ELC[R.dayEl].trait}</p></div><div><small>こころのまんなか</small><b>${CHUSHIN[SC].key}</b><p>${SC}</p></div><div><small>${mn?'控えめな五行':'補いたい五行'}</small><b>${lo.map(dot).join(' ')}</b><p>${lo.slice(0,2).map(i=>GOGYO[G5[i]].theme.split('・')[0]).join('・')}</p></div><div><small>${S.vy}年のテーマ</small><b>${UN[Y.star][0]}</b><p>${yg}・${Y.star}${Y.t?'・天中殺':''}</p></div></div>`+adBox('意識したいこと3つ',three);
   const A=AD[Y.star],B=AD[p.star],lw=lowOf(sum(R.gogyo,ym));
@@ -595,11 +624,81 @@ $('f').onsubmit=e=>{e.preventDefault();S={...S,n:$('nm').value.trim(),b:['yy','m
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 const mv=n=>{S.vy+=n;S.auto=false;luck()};$('yp').onclick=()=>mv(-1);$('yn').onclick=()=>mv(1);
 $('ms').onclick=e=>{const b=e.target.closest('button');if(b){S.vm=+b.dataset.k+1;S.auto=false;luck();$('ms').children[S.vm-1].focus({preventScroll:true});go('md')}};
-if(window.self===window.top)['pr','pr2'].forEach(i=>{$(i).hidden=false;$(i).onclick=()=>print()});else $('pl').hidden=false;
+if(window.self===window.top){$('pr').hidden=$('im').hidden=false;$('pr').onclick=makePDF;$('im').onclick=makeImage}else $('pl').hidden=false;
 // 開いたまま日付が変わっても、見に戻ったときに切りかわる（自分で年月を選んだあとは、そのまま）
 const refresh=()=>{const o=T0.join();today();if(o!=T0.join()){if(S.auto)S={...S,...auto0()};const y=$('yy').value;fill('yy',1920,T0[0],+y);luck()}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});addEventListener('pageshow',refresh);
 if(LINE_URL){$('ln').href=LINE_URL;$('ln').hidden=false}
+// ===== PDFをページの中でつくる（印刷画面を使わないので、アドレスや日付が入らない） =====
+const lib=u=>new Promise((ok,ng)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();ng(new Error('load'))};document.head.append(e)});
+const show=(t,p,...b)=>{$('mk').hidden=false;$('mt').textContent=t;$('mp').textContent=p;['sh','dl','pf','cl'].forEach(i=>$(i).hidden=!b.includes(i));$('pv').hidden=!b.includes('pv')};
+let busy=false,url='';
+async function makePDF(){
+  if(busy)return;busy=true;
+  try{
+    show('準備しています','このまま少しお待ちください');
+    const C='https://cdnjs.cloudflare.com/ajax/libs/';
+    if(!window.html2canvas)await lib(C+'html2canvas/1.4.1/html2canvas.min.js');
+    if(!window.jspdf)await lib(C+'jspdf/2.5.1/jspdf.umd.min.js');
+    await document.fonts.ready;
+    const W=650,K=2,PW=794,PH=1123,sc=710/W,ids=['s0','s1','s3','s2','s6','s4','s7','s5','s8'],pdf=new jspdf.jsPDF({unit:'px',format:[PW,PH],hotfixes:['px_scaling'],compress:true});
+    const shot=async(el,f)=>html2canvas(el,{scale:sc*K,backgroundColor:'#ffffff',logging:false,windowWidth:W,windowHeight:1200,scrollX:0,scrollY:0,
+      ignoreElements:e=>e.id=='mk'||(e.tagName=='SECTION'&&e!==el)||(e.tagName=='HEADER'&&e!==el),
+      onclone:(d,c)=>{d.getElementById('pcss').media='all';d.documentElement.classList.remove('ios');d.querySelector('main').style.cssText='width:'+W+'px;max-width:none;margin:0;padding:0';
+        d.querySelectorAll('svg,svg *').forEach(t=>t.removeAttribute('style'));d.querySelectorAll('.pg text').forEach(t=>t.setAttribute('style','text-anchor:middle;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;fill:#2f3d42'));f&&f(d,c)}});
+    for(let i=0;i<ids.length;i++){
+      show('PDFをつくっています',`${i+1} / ${ids.length} ページ`);await new Promise(r=>setTimeout(r,30));
+      const pg=document.createElement('canvas');pg.width=PW*K;pg.height=PH*K;const x=pg.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,pg.width,pg.height);
+      let y=44*K,lk=null;
+      if(!i){const c=await shot(document.querySelector('header'));x.drawImage(c,42*K,y);y+=c.height+6*K;c.width=0}
+      const c=await shot($(ids[i]),(d,el)=>{const a=d.getElementById('ln');if(ids[i]=='s8'&&a&&!a.hidden){const p=a.getBoundingClientRect(),q=el.getBoundingClientRect();lk=[(p.left-q.left)*sc+42,(p.top-q.top)*sc+y/K,p.width*sc,p.height*sc]}});
+      const fit=Math.min(1,(pg.height-y-36*K)/c.height);x.drawImage(c,42*K+c.width*(1-fit)/2,y,c.width*fit,c.height*fit);c.width=0;
+      if(i)pdf.addPage([PW,PH]);
+      pdf.addImage(pg.toDataURL('image/jpeg',.93),'JPEG',0,0,PW,PH);if(lk)pdf.link(...lk,{url:LINE_URL});pg.width=0;
+    }
+    const name=(S.n?S.n.replace(/[^\p{L}\p{N}ー_-]/gu,'')+'さんの':'わたしの')+'トリセツ.pdf',blob=pdf.output('blob');
+    let file=null;try{file=new File([blob],name,{type:'application/pdf'})}catch(e){}
+    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('dl').href=url;$('dl').download=name;
+    const can=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
+    $('sh').textContent='LINEなどに送る・保存する';
+    $('sh').onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!='AbortError')$('mp').textContent='送れなかったときは「この端末に保存する」をためしてみてください'}};
+    show('PDFができました','全9ページです',...(can?['sh']:[]),'dl','cl');
+  }catch(e){console.warn(e);show('うまくつくれませんでした','通信のよいところで、もう一度ためしてみてください。印刷画面からもつくれます。','pf','cl')}
+  busy=false;
+}
+// ===== スマホ画面サイズの1枚画像（1080×1920） =====
+function card(){
+  const N=NIKKAN[R.day[0]],C=CHUSHIN[R.jintai.chest];
+  const bub=[[30,34,9],[332,30,13],[316,62,6],[44,66,5],[22,96,4],[340,92,4]].map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="#f1fbff" stroke="#8fd8ec" stroke-width="1.5"/>`).join('');
+  $('card').innerHTML=`<svg class="bb" viewBox="0 0 360 640">${bub}<path d="M0 628q15-7 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0" fill="none" stroke="#a9dfef" stroke-width="1.6"/></svg>
+  <div><img src="logo.png" alt=""><p class="c1">Lucky Body Note</p><p class="c2t" style="font-size:${Math.min(22,300/((S.n?S.n.length+2:3)+5))}px">${S.n?esc(S.n)+'さん':'わたし'}のトリセツ</p><p class="c3">${S.b[0]}年${S.b[1]}月${S.b[2]}日生まれ</p></div>
+  <div class="ty"><b>${N.catch}</b><p>こころのまんなか「${C.key}」　補いたい五行 ${V.lo.slice(0,3).map(dot).join(' ')}</p></div>
+  <div class="mid"><div>${penta(R.gogyo,null,'五行')}</div><div><span class="hd">体質</span><p>${N.body}</p><span class="hd">癖</span><p>${N.aru[0]}</p></div></div>
+  <div class="yr2"><span class="hd">${S.vy}年のテーマ</span><b>${UN[V.Y.star][0]}</b><div class="mo">${Array.from({length:12},(_,i)=>`<i class="${V.slow.includes(i)?'z':V.act.includes(i)?'a':''}">${i+1}</i>`).join('')}</div><p class="lg"><span><i class="a"></i>動きやすい月</span><span><i class="z"></i>ゆっくり整えたい月</span></p></div>
+  <div class="th"><span class="hd">意識したいこと3つ</span>${V.three.map(([h,x])=>`<div><b>${h}</b><span>${x}</span></div>`).join('')}</div>
+  <p class="ft">くわしい版は La*Bell 公式LINEへ</p>`;
+}
+async function makeImage(){
+  if(busy)return;busy=true;
+  try{
+    show('画像をつくっています','このまま少しお待ちください');
+    if(!window.html2canvas)await lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    card();$('card').style.display='flex';$('card').offsetHeight;await document.fonts.ready;
+    await Promise.all([...$('card').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
+    const c=await html2canvas($('card'),{scale:3,width:360,height:640,backgroundColor:'#ffffff',logging:false,windowWidth:390,windowHeight:844,scrollX:0,scrollY:0,
+      ignoreElements:e=>e.id=='mk'||(e.parentElement?.tagName=='MAIN'&&e.id!='card'&&e.tagName!='STYLE'),
+      onclone:async d=>{d.querySelectorAll('svg,svg *').forEach(t=>t.removeAttribute('style'));d.querySelectorAll('.pg text').forEach(t=>t.setAttribute('style','text-anchor:middle;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;fill:#2f3d42'));await d.fonts?.ready}});
+    const blob=await new Promise(ok=>c.toBlob(ok,'image/png')),name=(S.n?S.n.replace(/[^\p{L}\p{N}ー_-]/gu,'')+'さんの':'わたしの')+'トリセツ.png';
+    let file=null;try{file=new File([blob],name,{type:'image/png'})}catch(e){}
+    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('pv').src=url;$('dl').href=url;$('dl').download=name;
+    const can=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
+    $('sh').textContent='写真に保存する・送る';
+    $('sh').onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!='AbortError')$('mp').textContent='画像を長押しして保存してみてください'}};
+    show('画像ができました','画像を長押ししても保存できます','pv',...(can?['sh']:['dl']),'cl');
+  }catch(e){console.warn(e);show('うまくつくれませんでした','通信のよいところで、もう一度ためしてみてください。','cl')}
+  $('card').style.display='';busy=false;
+}
+$('cl').onclick=()=>$('mk').hidden=true;$('pf').onclick=()=>{$('mk').hidden=true;print()};
 const h=window.claude?.hot;h?.snapshot?.(()=>({...S,d:[$('nm').value,+$('yy').value,+$('mm').value,+$('dd').value]}));
 const start=d=>{if(d?.b)S={...S,n:d.n,b:d.b,ex:d.ex,...(d.auto===false?{vy:d.vy,vm:d.vm,auto:false}:{})};form();if(d?.d){$('nm').value=d.d[0];$('yy').value=d.d[1];$('mm').value=d.d[2];days(d.d[3])}natal();luck()};
 if(h?.ready)h.ready(start);else start(h?.data);
