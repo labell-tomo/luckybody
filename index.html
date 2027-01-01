@@ -28,7 +28,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue-d);outline-offset:2px}
 .el{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;font-weight:700;color:#2f3d42;font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><main>
+</style><script>if(/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios')</script></head><body><main>
 
 <style>
 header{text-align:center;padding-top:22px}.ttl{margin-top:10px}.ttl+h1{margin-top:2px}.copy{font-size:19px;font-weight:700;color:var(--gold)}header p,.note{text-wrap:balance}
@@ -106,10 +106,10 @@ nav button:hover{background:var(--pale)}
 <section id="s3"><span class="en">Five elements</span><h2>全体の五行バランス</h2>
 <div id="p0"></div>
 <div class="ad"><span class="lb">五角形の見方</span><dl>
-<dt>とがっているところ</dt><dd>数が多い五行。よく使う力で、持ち味でもあり、使いすぎやすいところです。</dd>
-<dt>へこんでいるところ</dt><dd>数が少ない、またはない五行。もともと手薄なので、暮らしの中で補ってみましょう。</dd>
-<dt>自分の中心</dt><dd id="ct"></dd>
-<dt>金色の点線（年運・月運）</dt><dd>年や月の五行を重ねた形。水色からふくらんだところが、その時期に強まる力です。</dd></dl>
+<div><dt>とがっているところ</dt><dd>数が多い五行。よく使う力で、持ち味でもあり、使いすぎやすいところです。</dd></div>
+<div><dt>へこんでいるところ</dt><dd>数が少ない、またはない五行。もともと手薄なので、暮らしの中で補ってみましょう。</dd></div>
+<div><dt>自分の中心</dt><dd id="ct"></dd></div>
+<div><dt>金色の点線（年運・月運）</dt><dd>年や月の五行を重ねた形。水色からふくらんだところが、その時期に強まる力です。</dd></div></dl>
 <p class="note">多いから良い、ないから悪い、ではありません。かたよりも、その人らしさのひとつ。これは生まれもった土台の形なので、今の体調とは分けて見てみましょう。</p></div>
 <div id="b0"></div>
 <svg class="wave" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#a9dfef" stroke-width="2"/></svg></section>
@@ -176,27 +176,41 @@ footer{text-align:center;padding-top:16px}
 @media print{
 @page{size:A4 portrait;margin:12mm}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{font-size:16px}html.ios{font-size:13.5px}
 html,body{width:auto;height:auto;overflow:visible!important;background:#fff}
-body{font-size:10.5pt;line-height:1.55}
-main{max-width:none;padding:0 1mm}
-nav,form,.pt,.ac,.st button,#smp,.wave,header p:not(.copy){display:none!important}.hero{max-width:96mm;margin:3mm auto 0}.copy{font-size:13pt;margin:1mm 0 0}#s5 .ms,#s5 .ms+.note{display:none!important}
-header{padding:0}.logo{width:32mm}.ttl{margin-top:1mm}.ttl+h1{font-size:18pt;margin:0}
-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:7mm;align-content:start;align-items:start;padding:0;break-before:page;break-inside:avoid;page-break-before:always;page-break-inside:avoid}
-#s0{break-before:avoid;page-break-before:avoid;padding-top:5mm}
+body{font-size:0.875rem;line-height:1.55}
+main{max-width:none;padding:0 0.2362rem}
+nav,form,.pt,.ac,.st button,#smp,.wave,footer,header p:not(.copy),#s5 .ms,#s5 .ms+.note{display:none!important}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:0.9449rem;align-items:center;padding:0 0 0.7087rem}
+header>*{grid-column:1}header .hero{grid-column:2;grid-row:1/5;width:100%;max-width:none;margin:0}
+.logo{width:7.0866rem}.ttl{margin-top:0.2362rem}.ttl+h1{font-size:1.5833rem;margin:0}.copy{font-size:0.9583rem;margin:0}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.4173rem;align-content:start;align-items:start;padding:0;break-before:page;page-break-before:always}
+#s0{break-before:auto;page-break-before:auto}
 section>*{grid-column:1/-1}
-.en{font-size:17pt}h2{font-size:16pt;margin:0 0 3mm}h3{font-size:12pt;margin:3mm 0 1mm}p{margin:1mm 0}
-li{padding:.5mm 0 .5mm 6mm}li::before{top:2.2mm;left:1mm;width:2.4mm;height:2.4mm}
-.note{font-size:10pt}
-#s3>#p0,#s4>#p1,#s5>#p2{grid-column:1}
-#s3>.ad,#s4>#b1,#s5>#b2{grid-column:2}
-.pg{max-width:78mm}.key{font-size:10pt;margin:0}
-#tx{columns:2;column-gap:7mm}#tx .catch,#tx .catch+p{column-span:all}#tx p,#tx li{break-inside:avoid}#tx h3{break-after:avoid}
-.ad{margin:3mm 0 0;padding:4mm 5mm;border-radius:6mm;break-inside:avoid}.ad dl{margin:1mm 0 0}.ad dt{font-size:10.5pt;margin-top:1.5mm}
-#a0 dl,#a1 dl,#a2 dl{columns:2;column-gap:7mm}#a0 dt,#a1 dt,#a2 dt{break-after:avoid}#a0 dd,#a1 dd,#a2 dd{break-inside:avoid}
-#yb,#mb{columns:2;column-gap:7mm}#yb .un,#mb .un,#yb .tk,#mb .tk{column-span:all}#yb p,#mb p{break-inside:avoid}#yb h3,#mb h3{break-after:avoid;margin-top:1mm}#s4>.pg,#s5 .pg,#s4 .pg{max-width:68mm}#s4 h2,#s5 h2{margin-bottom:1mm}#md br{display:none}#md .note{margin-left:3mm}.st{margin:0}.st b{font-size:15pt}.un{margin:1mm auto}.un .k{font-size:28pt}.tk{margin:2mm 0;padding:2mm 5mm;border-radius:5mm}
-.ms{grid-template-columns:repeat(6,minmax(0,1fr));gap:2mm;margin-bottom:1mm}.ms button{padding:1.5mm 1mm;border-radius:4mm;line-height:1.35}.ms b{font-size:11pt}.ms span{font-size:10pt}.ms i{margin:1mm 2mm 0}
-footer{display:none}.pf{display:block!important;text-align:center;margin-top:8mm}#s0,#s1,#s2,#s3,#s6,#s8{font-size:11.5pt}.g4{gap:3mm;margin:3mm 0}.g4 div{padding:3mm;border-radius:6mm}.g4 b{font-size:13pt}.g4 p{font-size:10.5pt}.g4 small,.yr small{font-size:10pt}#s7 .g4{margin:0 0 1mm}.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}.cd{padding:4mm 5mm;border-radius:6mm;break-inside:avoid}.cd h3{margin:0 0 1mm}.cd p{margin:1mm 0;font-size:10.5pt}.yr{grid-template-columns:14mm minmax(0,1fr);padding:1.7mm 0;break-inside:avoid;gap:0 3mm}.yr>b{font-size:13pt}.yr>div{display:grid;grid-template-columns:minmax(0,1fr) 62mm;align-items:center}.yr>div>strong{grid-column:1;grid-row:1}.yr>div>.lb{grid-column:1;justify-self:end;grid-row:1;margin-right:4mm}.yr>div>.ge{grid-column:2;grid-row:1;max-width:none}.yr>div>p{grid-column:1/-1;font-size:10.5pt;margin:0}.ln{margin-top:5mm}#s4,#s5{grid-template-columns:66mm minmax(0,1fr)}*:focus,*:focus-visible{outline:0!important}
-#s5{line-height:1.5}#s4{line-height:1.45}#s4 p{margin:.6mm 0}#s5 h3{margin-top:2mm}#s5 .ms{gap:1.5mm}#s5 .ms button{padding:1mm;line-height:1.3}#s5 .ms b,#s5 .ms b+span{display:inline-block;margin:0 .6mm}#s5 .un{margin:0 auto}#s5 .un .k{font-size:24pt}#s5 .tk{display:flex;gap:4mm;align-items:center;padding:1.5mm 4mm;margin:1mm 0}#s5 .tk .lb{flex:none}#s5 .ad{margin-top:2mm;padding:3mm 5mm}#s5 p{margin:.6mm 0}
+section>.en{font-size:1.4167rem;line-height:1.1;background:#dff6fd;border-radius:1.6535rem 1.6535rem 0 0;padding-top:0.5669rem}
+section>h2{font-size:1.3333rem;line-height:1.3;background:#dff6fd;border-radius:0 0 1.6535rem 1.6535rem;padding-bottom:0.5197rem;margin:0 0 0.9449rem}
+h3{font-size:1rem;line-height:1.5;margin:0.7087rem 0 0.189rem}p{margin:0.189rem 0}
+.note{font-size:0.7917rem}.catch{font-size:1.1667rem}.el{font-size:0.8333rem}.lb{font-size:0.8333rem;padding:0.1417rem 0.9449rem}
+li{padding:0.0945rem 0 0.0945rem 1.4173rem}li::before{top:0.4724rem;left:0.2362rem;width:0.5669rem;height:0.5669rem}
+.c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.6535rem;align-items:start}.c2 h3:first-child{margin-top:0}
+.ad{margin:0.9449rem 0 0;padding:0.9449rem 1.1811rem;border-radius:1.4173rem}.ad dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0.4724rem 1.6535rem;margin:0.4724rem 0 0}.ad dt{font-size:0.875rem;margin:0}.ad dd{line-height:1.5}
+#su .ad dl,#a1 dl{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.1811rem}
+.g4{gap:0.7087rem;margin:0.7087rem 0}.g4 div{padding:0.7087rem;border-radius:1.4173rem}.g4 b{font-size:1.0833rem}.g4 p{font-size:0.875rem}.g4 small{font-size:0.8333rem}
+#s2{font-size:0.9167rem}#s0{font-size:1rem}#s0 .g4{gap:0.9449rem;margin:0.9449rem 0}#s0 .g4 div{padding:1.1811rem 0.7087rem}#s0 .g4 b{font-size:1.25rem}#s0 .g4 p,#s0 .ad dt{font-size:0.9583rem}#s0 .ad{padding:1.1811rem 1.4173rem}#s1{font-size:1rem}#s3{font-size:0.9583rem}#s3 .ad dt{font-size:0.9583rem}#s3 .pg{max-width:none}
+.ka,.jt{gap:0.7087rem}.ka div{padding:1.1811rem 0.4724rem;border-radius:1.6535rem}.ka b{font-size:2.3333rem}.ka .el{font-size:1rem}#s1>h3{margin-top:1.1811rem}.ka small,.jt small{font-size:0.8333rem}.jt div{padding:0.9921rem 0.2362rem;border-radius:1.4173rem}.tc{margin-top:1.4173rem}.tc b{font-size:1.3333rem}#tct{text-align:center}
+.pg{max-width:18.4252rem}.key{font-size:0.7917rem;margin:0}.key i{width:1.2992rem;height:0.7087rem}
+#s3>#p0,#s4>#p1,#s5>#p2{grid-column:1}#s3>#b0,#s4>#b1,#s5>#b2{grid-column:2}
+#s3>#p0,#s3>#b0{grid-row:3}#s3>.ad{grid-row:4}#b0 h3:first-child{margin-top:0}
+#s4,#s5{grid-template-columns:13.7008rem minmax(0,1fr);line-height:1.42}#s4 .pg,#s5 .pg{max-width:13.7008rem}#s4 p,#s5 p{margin:0.1181rem 0}#s4>h2,#s5>h2{margin-bottom:0.5906rem}#s4 .ad,#s5 .ad{margin-top:0.7087rem;padding:0.7087rem 1.1811rem}#s4 .ad dl,#s5 .ad dl{margin-top:0.2362rem;gap:0.2362rem 1.1811rem}#s4 .ad dd,#s5 .ad dd{line-height:1.42}#s4 h3,#s5 h3{line-height:1.35}
+.st{margin:0}.st b{font-size:1.25rem;line-height:1.3}.now{margin:0 0 0.2362rem}#md b{font-size:1.25rem!important}#md br{display:none}#md .note{margin-left:0.7087rem}
+.un{margin:0.1181rem auto 0.4724rem;gap:0 1.1811rem;max-width:28.3465rem}.un .k{font-size:2.25rem}.un strong{font-size:1.1667rem}.ge{font-size:0.8333rem;gap:0.4724rem}.ge i{height:0.7087rem}
+.tk{display:flex;gap:0.9449rem;align-items:center;margin:0 0 0.4724rem;padding:0.3543rem 1.1811rem;border-radius:1.1811rem}.tk .lb{flex:none}.tk p{margin:0}
+#s4>h3,#s5>h3{margin:0.7087rem 0 0.1181rem}#b1>p:first-child,#b2>p:first-child{margin-top:0}
+.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:0.9449rem}.cd{padding:0.8268rem 1.1811rem;border-radius:1.4173rem}.cd h3{margin:0 0 0.2362rem}.cd p{margin:0.189rem 0;line-height:1.5}#ca+.note{margin-top:0.7087rem}#s6 .cg:not(:has(.cd:nth-child(4))) .cd{font-size:1.0417rem;padding:1.1811rem 1.4173rem}#s6 .cg:not(:has(.cd:nth-child(4))) h3{font-size:1.1667rem;margin-bottom:0.4724rem}#s6 .cg:not(:has(.cd:nth-child(4))) p{margin:0.4252rem 0;line-height:1.6}
+#s7>h2{margin-bottom:0.7087rem}#s7 .g4{margin:0 0 0.2362rem}#s7 .g4 div{padding:0.4724rem}
+.yr{grid-template-columns:3.3071rem minmax(0,1fr);padding:0.4488rem 0;gap:0 0.4724rem}.yr>b{font-size:1.0833rem}.yr small{font-size:0.7917rem}.yr>div{display:grid;grid-template-columns:minmax(0,1fr) 14.6457rem;align-items:center}.yr>div>strong{grid-column:1;grid-row:1}.yr>div>.lb{grid-column:1;justify-self:end;grid-row:1;margin-right:0.7087rem;padding:0.0472rem 0.7087rem}.yr>div>.ge{grid-column:2;grid-row:1;max-width:none}.yr>div>p{grid-column:1/-1;font-size:0.8333rem;line-height:1.45;margin:0}
+#s8{font-size:1.0417rem}#s8 .ad{padding:1.4173rem 1.6535rem}#s8 .ln{margin:1.6535rem auto;font-size:1.0833rem;padding:0.9449rem 1.1811rem}.ln{margin:1.1811rem auto;max-width:18.8976rem;padding:0.7087rem 1.1811rem}.pf{display:block!important;text-align:center;margin-top:2.3622rem}
+section,.ad,.cd,.yr,.tk,.un,.pg,.g4,.ka,.jt{break-inside:avoid;page-break-inside:avoid}#s0{break-inside:auto;page-break-inside:auto}
 }
 </style>
 <div class="ac"><button id="pr" hidden>PDFにして保存</button></div>
@@ -471,7 +485,7 @@ const MT=['いちばん冷える頃。腰と足首をあたためて、早めに
 const CARE={'木':['太衝（たいしょう）','足の親指と人差し指の骨の間を、足首のほうへなぞって止まるところ','緑。ハンカチや観葉植物など、目に入るところに'],'火':['神門（しんもん）','手首のしわの小指側、すじの内側にあるくぼみ','赤やオレンジ。小物やリップなど、少しだけ'],'土':['足三里（あしさんり）','ひざのお皿のすぐ下から指4本分、すねの骨の外側','黄色やベージュ。食器やルームウェアに'],'金':['太淵（たいえん）','手首のしわの親指側、脈がふれるくぼみ。やさしくふれる程度に','白やシルバー。寝具やアクセサリーに'],'水':['太渓（たいけい）','内くるぶしとアキレス腱の間のくぼみ','黒や深い青。靴下や腰まわりのものに']};
 // 公式LINEの友だち追加URL。入れるとボタンが出ます（例 'https://lin.ee/xxxxxxx'）
 const LINE_URL='https://q37j4n9b.autosns.app/line';
-const adBox=(t,a)=>`<div class="ad"><span class="lb">${t}</span><dl>${a.map(([h,x])=>`<dt>${h}</dt><dd>${x}</dd>`).join('')}</dl></div>`;
+const adBox=(t,a)=>`<div class="ad"><span class="lb">${t}</span><dl>${a.map(([h,x])=>`<div><dt>${h}</dt><dd>${x}</dd></div>`).join('')}</dl></div>`;
 const lowOf=t=>G5[t.indexOf(Math.min(...t))];
 const enTx=n=>n>=9?'エネルギーは大きめ。動いて使うほうがめぐりやすいので、体を動かす時間をつくってみましょう。':n>=5?'エネルギーはほどよいくらい。動く日と休む日のメリハリを意識してみましょう。':'エネルギーは静かで繊細。量をこなすより、休息をたっぷりとって感覚を大切にしてみましょう。';
 const G5=['木','火','土','金','水'],EC=G5.map(e=>ELCOL[e]);
@@ -516,7 +530,7 @@ function balText(base,add,w){ // 重ねたときの読み取り
 }
 function unBox(p,w){const u=UN[p.star];return `<div class="un"><span class="k">${p.gz}</span><span><strong>${p.star}</strong><br>${u[0]}</span><span class="ge"><span>${p.sub}</span><i><s style="width:${p.pt/12*100}%"></s></i><b>${p.pt}</b></span></div>
  ${p.t?`<div class="tk"><span class="lb">天中殺の${w}</span><p>新しく広げるより、整える・ふり返る・休むのに向く時期です。体のメンテナンスを先に予定へ入れてみましょう。</p></div>`:''}
- <p>${u[1]}</p><p>${enTx(p.pt)}</p><h3>からだの傾向</h3><p>${u[2]}</p>`}
+ <div class="c2"><div><p>${u[1]}</p><p>${enTx(p.pt)}</p></div><div><h3>からだの傾向</h3><p>${u[2]}</p></div></div>`}
 
 // ===== 状態と描画 =====
 let T0,cur;
@@ -544,10 +558,10 @@ function natal(){
    (no.length?`<h3>命式にない五行 ${no.map(dot).join(' ')}</h3>`+no.map(i=>`<p>${GOGYO[G5[i]].lack}</p>`).join(''):`<h3>5つの五行がそろっています</h3><p>かたよりの少ない形です。季節や暮らし方による今の変化を、ていねいに見てみましょう。</p>`);
   const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   $('tx').innerHTML=`<p class="catch">${N.catch}</p><p style="text-align:center">日干 ${R.day[0]}（${N.img}）　${dot(G5.indexOf(de))}</p>
-  <h3>体質</h3><p>${N.body}</p><p>中心にあるのは「${de}」。東洋医学では${GOGYO[de].organ}とつながり、${GOGYO[de].theme}に目を向けたい五行です。${ELC[de].season}はゆらぎやすいので、少し早めに整えてみましょう。</p>
-  <h3>癖</h3>${ul(N.aru)}<p>こころのまんなかに「${j.chest}」を持つ${you()}は、${H[0]}ところがあります。</p>
-  <h3>傾向</h3><p>${N.nature}</p><p>${C.text}</p>
-  <h3>整えるヒント</h3>${ul([...N.care,H[1]])}`;
+  <div class="c2"><div><h3>体質</h3><p>${N.body}</p><p>中心にあるのは「${de}」。東洋医学では${GOGYO[de].organ}とつながり、${GOGYO[de].theme}に目を向けたい五行です。${ELC[de].season}はゆらぎやすいので、少し早めに整えてみましょう。</p>
+  <h3>癖</h3>${ul(N.aru)}<p>こころのまんなかに「${j.chest}」を持つ${you()}は、${H[0]}ところがあります。</p></div>
+  <div><h3>傾向</h3><p>${N.nature}</p><p>${C.text}</p>
+  <h3>整えるヒント</h3>${ul([...N.care,H[1]])}</div></div>`;
   const gm=Math.min(...g),lo=g.map((v,i)=>v==gm?i:-1).filter(i=>i>=0&&G5[i]!=de);
   const cr=(e,own)=>{const c=CARE[e];return `<div class="cd"><h3>${dot(G5.indexOf(e))} ${own?'中心の五行をいたわる':`「${e}」を補う`}</h3>${own?'':`<p><b>食べもの</b>　${ELC[e].food}</p><p><b>暮らし</b>　${ELC[e].act}</p>`}<p><b>ツボ</b>　${c[0]}<br>${c[1]}</p><p><b>色</b>　${c[2]}</p></div>`};
   $('ca').innerHTML=lo.map(i=>cr(G5[i])).join('')+cr(de,1);
